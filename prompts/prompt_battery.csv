@@ -1,0 +1,38 @@
+prompt_id,subject_category,motion_category,complexity,prompt,seed
+human_static_simple_001,human,static,simple,"A man sitting at a desk, facing the camera, neutral expression",101
+human_static_simple_002,human,static,simple,"A woman standing in a room, looking at the camera",102
+human_static_detailed_001,human,static,detailed,"A young woman in a blue jacket sitting by a window, soft daylight, calm expression, close-up portrait",103
+human_static_detailed_002,human,static,detailed,"An elderly man with glasses reading a book at a wooden table, warm indoor lighting",104
+human_smooth_simple_001,human,smooth_camera,simple,"A woman speaking in close-up, natural lighting, slow zoom out",105
+human_smooth_simple_002,human,smooth_camera,simple,"A man walking slowly toward the camera",106
+human_smooth_detailed_001,human,smooth_camera,detailed,"A chef in a white uniform preparing vegetables in a kitchen while the camera slowly pans left",107
+human_smooth_detailed_002,human,smooth_camera,detailed,"A musician holding a violin on stage while the camera slowly zooms in, warm concert lighting",108
+human_dynamic_simple_001,human,dynamic_action,simple,"A basketball player performing a slam dunk",109
+human_dynamic_simple_002,human,dynamic_action,simple,"A dancer spinning in a studio",110
+human_dynamic_detailed_001,human,dynamic_action,detailed,"A skateboarder jumping over a low rail in an urban park, afternoon light, fast motion",111
+human_dynamic_detailed_002,human,dynamic_action,detailed,"A tennis player swinging a racket during a match, crowd in the background, dynamic movement",112
+animal_static_simple_001,animal,static,simple,"A cat sitting on a sofa, looking at the camera",201
+animal_static_simple_002,animal,static,simple,"A horse standing in a field",202
+animal_static_detailed_001,animal,static,detailed,"A brown rabbit sitting in grass near small flowers, soft morning light",203
+animal_static_detailed_002,animal,static,detailed,"A white bird perched on a branch in a quiet forest, detailed feathers",204
+animal_smooth_simple_001,animal,smooth_camera,simple,"A dog walking slowly along a beach",205
+animal_smooth_simple_002,animal,smooth_camera,simple,"A cat moving across a wooden floor",206
+animal_smooth_detailed_001,animal,smooth_camera,detailed,"A golden retriever walking through a park while the camera slowly follows from the side",207
+animal_smooth_detailed_002,animal,smooth_camera,detailed,"A fox walking through snow while the camera slowly tracks forward, winter forest background",208
+animal_dynamic_simple_001,animal,dynamic_action,simple,"A golden retriever running across a grassy field",209
+animal_dynamic_simple_002,animal,dynamic_action,simple,"A bird taking off from a tree branch",210
+animal_dynamic_detailed_001,animal,dynamic_action,detailed,"A horse galloping across a meadow, dust rising from the ground, strong sunlight",211
+animal_dynamic_detailed_002,animal,dynamic_action,detailed,"A dolphin jumping out of the ocean, water splashing, bright daylight",212
+scene_static_simple_001,object_scene,static,simple,"A candle flame in a dark room, gentle flicker",301
+scene_static_simple_002,object_scene,static,simple,"A red car parked on a quiet street",302
+scene_static_detailed_001,object_scene,static,detailed,"A glass of water on a wooden table, reflections visible, soft window light",303
+scene_static_detailed_002,object_scene,static,detailed,"A city street at night with wet pavement and glowing signs, no people",304
+scene_smooth_simple_001,object_scene,smooth_camera,simple,"A camera slowly moves through a modern living room",305
+scene_smooth_simple_002,object_scene,smooth_camera,simple,"A slow camera pan across a mountain landscape",306
+scene_smooth_detailed_001,object_scene,smooth_camera,detailed,"A camera slowly tracks through a library aisle, shelves filled with books, warm lighting",307
+scene_smooth_detailed_002,object_scene,smooth_camera,detailed,"A slow aerial view over a coastal town, ocean waves and small houses visible",308
+scene_dynamic_simple_001,object_scene,dynamic_action,simple,"A waterfall flowing over rocks",309
+scene_dynamic_simple_002,object_scene,dynamic_action,simple,"A busy street with cars moving through an intersection",310
+scene_dynamic_detailed_001,object_scene,dynamic_action,detailed,"A stormy ocean with waves crashing against dark rocks, cloudy sky, dramatic lighting",311
+scene_dynamic_detailed_002,object_scene,dynamic_action,detailed,"A cup of coffee being poured into a white mug, steam rising, close-up shot",312
+

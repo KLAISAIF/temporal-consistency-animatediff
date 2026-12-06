@@ -1,0 +1,12 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/human_dynamic_simple_001__lambda050.mp4",
+  "num_frames": 16,
+  "method": "RAFT-large (torchvision pretrained, Raft_Large_Weights.DEFAULT)",
+  "optical_flow_warping_error_RAFT": {
+    "mean": 4.666245476404826,
+    "std": 0.7251163944018643,
+    "min": 3.32244610786438,
+    "max": 5.668981552124023
+  },
+  "notes": "Warping is computed at RAFT's native resolution (after Raft_Large_Weights.DEFAULT transforms which include normalisation and resizing to 520x520). Pixel values are restored to [0, 255] before MAE for cross-method comparability."
+}

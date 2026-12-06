@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/scene_dynamic_detailed_002__lambda020.mp4",
+  "prompt_id": "scene_dynamic_detailed_002",
+  "prompt": "A cup of coffee being poured into a white mug, steam rising, close-up shot",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9497707131105945,
+    "std": 0.015615568484058907,
+    "min": 0.9207349540503995,
+    "max": 0.9687765200639502
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.889157404972589,
+    "std": 0.029112205272098495,
+    "min": 0.8419903170730789,
+    "max": 0.9566558907159438
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 4.511928955713908,
+    "std": 1.4054206285391335,
+    "min": 2.65240740776062,
+    "max": 7.8351263999938965
+  },
+  "lpips_consecutive": {
+    "mean": 0.10295067330201467,
+    "std": 0.018569129508943134,
+    "min": 0.07691700756549835,
+    "max": 0.1457761526107788
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.18614113281170527,
+    "std": 0.04275020002851828,
+    "min": 0.1021905466914177,
+    "max": 0.2569426894187927
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.31857484206557274,
+    "std": 0.007934434453133018,
+    "min": 0.3087606132030487,
+    "max": 0.33319395780563354
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9942091504732767,
+    "std": 0.004595552604481765,
+    "min": 0.9815625548362732,
+    "max": 0.9986600875854492
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9858953356742859,
+    "std": 0.006879550795801947,
+    "min": 0.9757155179977417,
+    "max": 0.9964979887008667
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_baseline/scene_static_simple_001.mp4",
+  "prompt_id": "scene_static_simple_001",
+  "prompt": "A candle flame in a dark room, gentle flicker",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9729394124657582,
+    "std": 0.004474909107490509,
+    "min": 0.9645551755303265,
+    "max": 0.983011461013921
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.9188038988662715,
+    "std": 0.02614495200026988,
+    "min": 0.8929306945539718,
+    "max": 0.9716423949566059
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 2.6212929646174112,
+    "std": 0.71741198556632,
+    "min": 1.3224703073501587,
+    "max": 3.8409805297851562
+  },
+  "lpips_consecutive": {
+    "mean": 0.14290769298871359,
+    "std": 0.01566717667390617,
+    "min": 0.11511453986167908,
+    "max": 0.159997820854187
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.20496630867322285,
+    "std": 0.03710404708800121,
+    "min": 0.14129728078842163,
+    "max": 0.24674810469150543
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.30395536310970783,
+    "std": 0.0008791474473828272,
+    "min": 0.3017306923866272,
+    "max": 0.3050355911254883
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9947607239087423,
+    "std": 0.004113703335637103,
+    "min": 0.9849271774291992,
+    "max": 0.9990047216415405
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9803105115890502,
+    "std": 0.0075913351715139145,
+    "min": 0.9673358201980591,
+    "max": 0.992731511592865
+  }
+}

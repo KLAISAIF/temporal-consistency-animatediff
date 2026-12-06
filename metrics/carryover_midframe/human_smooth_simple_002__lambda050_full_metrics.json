@@ -1,0 +1,62 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover_midframe/human_smooth_simple_002__lambda050.mp4",
+  "prompt_id": "human_smooth_simple_002",
+  "prompt": "A man walking slowly toward the camera",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.8046158389794728,
+    "std": 0.011256045485115343,
+    "min": 0.784650044863502,
+    "max": 0.8226349054494362
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.6129973135733795,
+    "std": 0.0837978008068716,
+    "min": 0.5186743757556654,
+    "max": 0.8145175149841447
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 6.713877773284912,
+    "std": 0.46639799857753234,
+    "min": 5.917603969573975,
+    "max": 7.6239013671875
+  },
+  "lpips_consecutive": {
+    "mean": 0.17978963454564412,
+    "std": 0.009644481705477801,
+    "min": 0.16318875551223755,
+    "max": 0.20029708743095398
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.3357719570398331,
+    "std": 0.06929174434836173,
+    "min": 0.17238105833530426,
+    "max": 0.4115484952926636
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.2816425021737814,
+    "std": 0.0030009090719468915,
+    "min": 0.2774517238140106,
+    "max": 0.28784507513046265
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.992208735148112,
+    "std": 0.0033470381406803707,
+    "min": 0.9865472316741943,
+    "max": 0.9972424507141113
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9631936907768249,
+    "std": 0.012745540552902368,
+    "min": 0.9382651448249817,
+    "max": 0.9868057370185852
+  },
+  "arcface_identity_anchor_to_first": "not computed; fewer than 2 detected face embeddings",
+  "arcface_detected_frames": 0
+}

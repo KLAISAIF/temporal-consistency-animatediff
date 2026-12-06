@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover_midframe/animal_dynamic_simple_002__lambda050.mp4",
+  "prompt_id": "animal_dynamic_simple_002",
+  "prompt": "A bird taking off from a tree branch",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9249811938418697,
+    "std": 0.014049783071548501,
+    "min": 0.9024396234382035,
+    "max": 0.9442757069499462
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.8016965124160176,
+    "std": 0.044983597275156155,
+    "min": 0.7591646851624511,
+    "max": 0.9024396234382035
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 5.720895862579345,
+    "std": 0.9177602630056989,
+    "min": 4.393951416015625,
+    "max": 7.084735870361328
+  },
+  "lpips_consecutive": {
+    "mean": 0.06037838434179624,
+    "std": 0.008977092176790272,
+    "min": 0.04898763447999954,
+    "max": 0.07980848848819733
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.15220397959152857,
+    "std": 0.032006332691743855,
+    "min": 0.07980848848819733,
+    "max": 0.18346020579338074
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.2941902596503496,
+    "std": 0.006916723399166817,
+    "min": 0.28068554401397705,
+    "max": 0.3043977618217468
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9918045838673909,
+    "std": 0.0060207062676656455,
+    "min": 0.974956214427948,
+    "max": 0.9985323548316956
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9748527447382609,
+    "std": 0.009423309532549613,
+    "min": 0.962080717086792,
+    "max": 0.991550087928772
+  }
+}

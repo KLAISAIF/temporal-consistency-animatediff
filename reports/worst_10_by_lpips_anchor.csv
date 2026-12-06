@@ -1,0 +1,11 @@
+prompt_id,subject_category,motion_category,complexity,lpips_anchor_mean,prompt
+scene_smooth_simple_002,object_scene,smooth_camera,simple,0.469709308942159,A slow camera pan across a mountain landscape
+scene_smooth_detailed_002,object_scene,smooth_camera,detailed,0.4677045027414958,"A slow aerial view over a coastal town, ocean waves and small houses visible"
+human_smooth_detailed_002,human,smooth_camera,detailed,0.4362027704715728,"A musician holding a violin on stage while the camera slowly zooms in, warm concert lighting"
+animal_smooth_detailed_001,animal,smooth_camera,detailed,0.4177406271298726,A golden retriever walking through a park while the camera slowly follows from the side
+scene_smooth_detailed_001,object_scene,smooth_camera,detailed,0.388059014081955,"A camera slowly tracks through a library aisle, shelves filled with books, warm lighting"
+animal_dynamic_simple_002,animal,dynamic_action,simple,0.3652972112099329,A bird taking off from a tree branch
+human_smooth_simple_002,human,smooth_camera,simple,0.357961826523145,A man walking slowly toward the camera
+animal_static_detailed_002,animal,static,detailed,0.3520149563749631,"A white bird perched on a branch in a quiet forest, detailed feathers"
+animal_smooth_detailed_002,animal,smooth_camera,detailed,0.3508227358261744,"A fox walking through snow while the camera slowly tracks forward, winter forest background"
+animal_smooth_simple_001,animal,smooth_camera,simple,0.3306366880734762,A dog walking slowly along a beach

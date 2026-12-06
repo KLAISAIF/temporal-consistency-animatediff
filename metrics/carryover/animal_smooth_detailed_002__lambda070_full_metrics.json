@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/animal_smooth_detailed_002__lambda070.mp4",
+  "prompt_id": "animal_smooth_detailed_002",
+  "prompt": "A fox walking through snow while the camera slowly tracks forward, winter forest background",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9642456374175701,
+    "std": 0.005885645058945948,
+    "min": 0.9535339941039579,
+    "max": 0.9731126915237738
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.8852965436891166,
+    "std": 0.05777584338259069,
+    "min": 0.7967371194618496,
+    "max": 0.9603022533281571
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 3.763755718866984,
+    "std": 0.8590327898376469,
+    "min": 2.647266387939453,
+    "max": 5.67153787612915
+  },
+  "lpips_consecutive": {
+    "mean": 0.04364752148588499,
+    "std": 0.007213015043993386,
+    "min": 0.03332686424255371,
+    "max": 0.056188955903053284
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.10188439091046651,
+    "std": 0.035408832080689144,
+    "min": 0.05468284338712692,
+    "max": 0.15409265458583832
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.3393878694623709,
+    "std": 0.007103883032127009,
+    "min": 0.32600855827331543,
+    "max": 0.34701547026634216
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9955183307329813,
+    "std": 0.0018226970697733688,
+    "min": 0.9922480583190918,
+    "max": 0.9980295300483704
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9722262779871623,
+    "std": 0.013267802465350637,
+    "min": 0.9515824317932129,
+    "max": 0.9930387735366821
+  }
+}

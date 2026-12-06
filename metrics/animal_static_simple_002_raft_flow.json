@@ -1,0 +1,12 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_baseline/animal_static_simple_002.mp4",
+  "num_frames": 16,
+  "method": "RAFT-large (torchvision pretrained, Raft_Large_Weights.DEFAULT)",
+  "optical_flow_warping_error_RAFT": {
+    "mean": 10.491341718037923,
+    "std": 1.7577766651600115,
+    "min": 8.25695514678955,
+    "max": 13.563019752502441
+  },
+  "notes": "Warping is computed at RAFT's native resolution (after Raft_Large_Weights.DEFAULT transforms which include normalisation and resizing to 520x520). Pixel values are restored to [0, 255] before MAE for cross-method comparability."
+}

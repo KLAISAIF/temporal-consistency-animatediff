@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/scene_smooth_detailed_002__lambda050.mp4",
+  "prompt_id": "scene_smooth_detailed_002",
+  "prompt": "A slow aerial view over a coastal town, ocean waves and small houses visible",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.6204441310724885,
+    "std": 0.01705469734896714,
+    "min": 0.5872632691687428,
+    "max": 0.6471034060447728
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.3616941051679409,
+    "std": 0.09835269710608671,
+    "min": 0.2904402058228479,
+    "max": 0.6471034060447728
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 19.514593760172527,
+    "std": 1.0827595605707432,
+    "min": 17.722354888916016,
+    "max": 21.210596084594727
+  },
+  "lpips_consecutive": {
+    "mean": 0.2503174513578415,
+    "std": 0.013109091246761923,
+    "min": 0.23090115189552307,
+    "max": 0.2749664783477783
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.46638286908467613,
+    "std": 0.08810330561402253,
+    "min": 0.23090115189552307,
+    "max": 0.5372070670127869
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.32806401140987873,
+    "std": 0.007416262272312437,
+    "min": 0.31587326526641846,
+    "max": 0.3460824489593506
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9887139280637105,
+    "std": 0.004955963494272495,
+    "min": 0.9791465997695923,
+    "max": 0.9955615997314453
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9753684242566426,
+    "std": 0.010282387801641505,
+    "min": 0.9555099010467529,
+    "max": 0.9875377416610718
+  }
+}

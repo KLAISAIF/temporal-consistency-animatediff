@@ -1,0 +1,11 @@
+prompt_id,subject_category,motion_category,complexity,ssim_anchor_mean,prompt
+scene_smooth_simple_002,object_scene,smooth_camera,simple,0.1814964585314468,A slow camera pan across a mountain landscape
+scene_smooth_detailed_002,object_scene,smooth_camera,detailed,0.3030545652546988,"A slow aerial view over a coastal town, ocean waves and small houses visible"
+animal_smooth_detailed_001,animal,smooth_camera,detailed,0.3316462142446257,A golden retriever walking through a park while the camera slowly follows from the side
+animal_smooth_detailed_002,animal,smooth_camera,detailed,0.3512166730519826,"A fox walking through snow while the camera slowly tracks forward, winter forest background"
+animal_dynamic_simple_002,animal,dynamic_action,simple,0.3799978175523373,A bird taking off from a tree branch
+scene_smooth_detailed_001,object_scene,smooth_camera,detailed,0.3864186058886315,"A camera slowly tracks through a library aisle, shelves filled with books, warm lighting"
+animal_static_detailed_002,animal,static,detailed,0.4005408835506185,"A white bird perched on a branch in a quiet forest, detailed feathers"
+human_smooth_simple_002,human,smooth_camera,simple,0.411368333465285,A man walking slowly toward the camera
+animal_static_simple_002,animal,static,simple,0.4772749132807637,A horse standing in a field
+animal_dynamic_simple_001,animal,dynamic_action,simple,0.5277304880995685,A golden retriever running across a grassy field

@@ -1,0 +1,12 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/scene_dynamic_simple_001__lambda070.mp4",
+  "num_frames": 16,
+  "method": "RAFT-large (torchvision pretrained, Raft_Large_Weights.DEFAULT)",
+  "optical_flow_warping_error_RAFT": {
+    "mean": 2.8606450080871584,
+    "std": 0.8370087147066686,
+    "min": 1.7503161430358887,
+    "max": 4.321104526519775
+  },
+  "notes": "Warping is computed at RAFT's native resolution (after Raft_Large_Weights.DEFAULT transforms which include normalisation and resizing to 520x520). Pixel values are restored to [0, 255] before MAE for cross-method comparability."
+}

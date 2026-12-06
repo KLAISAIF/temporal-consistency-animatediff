@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/scene_dynamic_simple_002__lambda070.mp4",
+  "prompt_id": "scene_dynamic_simple_002",
+  "prompt": "A busy street with cars moving through an intersection",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9595223678228224,
+    "std": 0.005889005806213309,
+    "min": 0.9466456538650069,
+    "max": 0.9680039247578508
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.933002800592642,
+    "std": 0.010103004642270283,
+    "min": 0.9218130943704604,
+    "max": 0.9524817888744277
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 4.5664932568868,
+    "std": 1.3266330797096286,
+    "min": 3.392125368118286,
+    "max": 8.593363761901855
+  },
+  "lpips_consecutive": {
+    "mean": 0.04608977238337199,
+    "std": 0.007398260412101694,
+    "min": 0.035151660442352295,
+    "max": 0.059058237820863724
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.0753164159754912,
+    "std": 0.011143980767381576,
+    "min": 0.05679367855191231,
+    "max": 0.09089750796556473
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.2777482643723488,
+    "std": 0.002322497353746222,
+    "min": 0.2734380066394806,
+    "max": 0.28139936923980713
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9967469215393067,
+    "std": 0.0020443599805985116,
+    "min": 0.9902527332305908,
+    "max": 0.9986251592636108
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9921522259712219,
+    "std": 0.0018099712366408485,
+    "min": 0.9889916777610779,
+    "max": 0.9965652823448181
+  }
+}

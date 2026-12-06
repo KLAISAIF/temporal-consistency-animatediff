@@ -1,0 +1,11 @@
+prompt_id,subject_category,motion_category,complexity,arcface_identity_anchor_mean,arcface_detected_frames,prompt
+human_dynamic_simple_001,human,dynamic_action,simple,0.2498987287282943,6.0,A basketball player performing a slam dunk
+human_dynamic_detailed_001,human,dynamic_action,detailed,0.2694755474726359,16.0,"A skateboarder jumping over a low rail in an urban park, afternoon light, fast motion"
+human_dynamic_detailed_002,human,dynamic_action,detailed,0.4361293921868006,16.0,"A tennis player swinging a racket during a match, crowd in the background, dynamic movement"
+human_static_simple_002,human,static,simple,0.4559140622615814,16.0,"A woman standing in a room, looking at the camera"
+human_smooth_detailed_002,human,smooth_camera,detailed,0.4659124791622162,16.0,"A musician holding a violin on stage while the camera slowly zooms in, warm concert lighting"
+human_dynamic_simple_002,human,dynamic_action,simple,0.5273286779721578,16.0,A dancer spinning in a studio
+human_smooth_detailed_001,human,smooth_camera,detailed,0.6430698136488596,16.0,A chef in a white uniform preparing vegetables in a kitchen while the camera slowly pans left
+human_static_simple_001,human,static,simple,0.7528202176094055,16.0,"A man sitting at a desk, facing the camera, neutral expression"
+human_static_detailed_002,human,static,detailed,0.8586212793986002,16.0,"An elderly man with glasses reading a book at a wooden table, warm indoor lighting"
+human_static_detailed_001,human,static,detailed,0.914212151368459,16.0,"A young woman in a blue jacket sitting by a window, soft daylight, calm expression, close-up portrait"

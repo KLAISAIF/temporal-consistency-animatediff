@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_baseline/animal_dynamic_detailed_002.mp4",
+  "prompt_id": "animal_dynamic_detailed_002",
+  "prompt": "A dolphin jumping out of the ocean, water splashing, bright daylight",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.7823942733410223,
+    "std": 0.015543059591291463,
+    "min": 0.7633757241851923,
+    "max": 0.8129504549432509
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.5655710235563021,
+    "std": 0.09557394022701843,
+    "min": 0.4892480080964063,
+    "max": 0.8064992777732664
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 9.248416392008464,
+    "std": 1.217968297476195,
+    "min": 6.867433071136475,
+    "max": 11.006919860839844
+  },
+  "lpips_consecutive": {
+    "mean": 0.1619819055000941,
+    "std": 0.010598047742131156,
+    "min": 0.13927686214447021,
+    "max": 0.17915278673171997
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.2982606758673986,
+    "std": 0.06357228015879551,
+    "min": 0.1522618532180786,
+    "max": 0.3526310324668884
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.3274071216583252,
+    "std": 0.006753151972177763,
+    "min": 0.31401148438453674,
+    "max": 0.34254562854766846
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9912633419036865,
+    "std": 0.0068714208533244905,
+    "min": 0.971663773059845,
+    "max": 0.9970042705535889
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.973813509941101,
+    "std": 0.004702175321748087,
+    "min": 0.9624441266059875,
+    "max": 0.9789515733718872
+  }
+}

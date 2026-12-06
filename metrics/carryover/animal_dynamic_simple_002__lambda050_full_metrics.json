@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/animal_dynamic_simple_002__lambda050.mp4",
+  "prompt_id": "animal_dynamic_simple_002",
+  "prompt": "A bird taking off from a tree branch",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9314165130038906,
+    "std": 0.014385662685759557,
+    "min": 0.9002947721281943,
+    "max": 0.9515850301256749
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.8245304764759934,
+    "std": 0.04001564105238006,
+    "min": 0.7827929278784459,
+    "max": 0.9156605002926373
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 5.66693213780721,
+    "std": 1.303119507302308,
+    "min": 4.148170471191406,
+    "max": 8.900555610656738
+  },
+  "lpips_consecutive": {
+    "mean": 0.0626772440969944,
+    "std": 0.01210443798013577,
+    "min": 0.048124007880687714,
+    "max": 0.08902286738157272
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.15713287244240443,
+    "std": 0.03385481904385153,
+    "min": 0.08216676861047745,
+    "max": 0.19035692512989044
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.2915374133735895,
+    "std": 0.0042082531020667165,
+    "min": 0.2822779417037964,
+    "max": 0.3008734881877899
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9922014872233073,
+    "std": 0.007673335829259025,
+    "min": 0.9702142477035522,
+    "max": 0.9985944628715515
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9634434501330058,
+    "std": 0.011620498017682421,
+    "min": 0.944281280040741,
+    "max": 0.9817739129066467
+  }
+}

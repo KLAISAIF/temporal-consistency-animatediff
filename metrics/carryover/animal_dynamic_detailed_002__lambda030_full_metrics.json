@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/animal_dynamic_detailed_002__lambda030.mp4",
+  "prompt_id": "animal_dynamic_detailed_002",
+  "prompt": "A dolphin jumping out of the ocean, water splashing, bright daylight",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.8375357140979871,
+    "std": 0.03281397068134018,
+    "min": 0.780396983802179,
+    "max": 0.8809099427834107
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.7012276678418172,
+    "std": 0.07607906349233597,
+    "min": 0.6197735135011742,
+    "max": 0.8809099427834107
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 7.452210426330566,
+    "std": 1.5898163344118994,
+    "min": 5.359376430511475,
+    "max": 10.368071556091309
+  },
+  "lpips_consecutive": {
+    "mean": 0.14863085399071377,
+    "std": 0.020532309696116007,
+    "min": 0.12102887034416199,
+    "max": 0.17668059468269348
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.25887298782666524,
+    "std": 0.06467241347789784,
+    "min": 0.12102887034416199,
+    "max": 0.3306470811367035
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.31072925962507725,
+    "std": 0.006182276343300384,
+    "min": 0.29936787486076355,
+    "max": 0.3211193084716797
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.991853638490041,
+    "std": 0.0036350021623749135,
+    "min": 0.9855389595031738,
+    "max": 0.996859073638916
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9792808771133423,
+    "std": 0.006968254183038613,
+    "min": 0.9605765342712402,
+    "max": 0.9905169010162354
+  }
+}

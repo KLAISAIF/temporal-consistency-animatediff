@@ -1,0 +1,62 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_baseline/pilot_human_001.mp4",
+  "prompt_id": "pilot_human_001",
+  "prompt": "A woman speaking in close-up, natural lighting, slow zoom out",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9583028089970721,
+    "std": 0.009230606736022773,
+    "min": 0.9363180512020941,
+    "max": 0.9700686877810929
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.9135256841041577,
+    "std": 0.020044390307023003,
+    "min": 0.896826547288396,
+    "max": 0.9623918325075455
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 2.7713955879211425,
+    "std": 1.061948215018614,
+    "min": 1.737335205078125,
+    "max": 5.5693230628967285
+  },
+  "lpips_consecutive": {
+    "mean": 0.10498602042595545,
+    "std": 0.018307124342568058,
+    "min": 0.078768290579319,
+    "max": 0.14191216230392456
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.16468114455540975,
+    "std": 0.025167443548723443,
+    "min": 0.10513573884963989,
+    "max": 0.1899833083152771
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.2833244539797306,
+    "std": 0.0017756656979086263,
+    "min": 0.2807948887348175,
+    "max": 0.2862507402896881
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9954297383626302,
+    "std": 0.0029745154761878887,
+    "min": 0.986167848110199,
+    "max": 0.998025119304657
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9816571513811747,
+    "std": 0.00430197759635691,
+    "min": 0.9748115539550781,
+    "max": 0.9916033744812012
+  },
+  "arcface_identity_anchor_to_first": "not computed; fewer than 2 detected face embeddings",
+  "arcface_detected_frames": 0
+}

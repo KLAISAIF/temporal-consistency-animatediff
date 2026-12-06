@@ -1,0 +1,67 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/human_dynamic_detailed_002__lambda050.mp4",
+  "prompt_id": "human_dynamic_detailed_002",
+  "prompt": "A tennis player swinging a racket during a match, crowd in the background, dynamic movement",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9518460035163538,
+    "std": 0.008034156245214256,
+    "min": 0.9370698799755165,
+    "max": 0.9644978739114873
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.887785354591422,
+    "std": 0.037979222043368316,
+    "min": 0.8419458557652347,
+    "max": 0.9632012109540259
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 4.321394777297973,
+    "std": 0.4626459089050856,
+    "min": 3.4451675415039062,
+    "max": 5.125843048095703
+  },
+  "lpips_consecutive": {
+    "mean": 0.05037267257769903,
+    "std": 0.0067272799344094076,
+    "min": 0.03855368494987488,
+    "max": 0.0664428099989891
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.10876555144786834,
+    "std": 0.03659959462369298,
+    "min": 0.043164901435375214,
+    "max": 0.1556551456451416
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.2967546097934246,
+    "std": 0.00449127837698978,
+    "min": 0.2893190085887909,
+    "max": 0.3048189580440521
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9942506353060404,
+    "std": 0.00317908005414012,
+    "min": 0.9865038394927979,
+    "max": 0.9977784156799316
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9813582261403402,
+    "std": 0.010195527292182557,
+    "min": 0.9660788774490356,
+    "max": 0.9974228143692017
+  },
+  "arcface_identity_anchor_to_first": {
+    "mean": 0.43467095295588176,
+    "std": 0.14488248379243032,
+    "min": 0.2573307752609253,
+    "max": 0.7439193725585938
+  },
+  "arcface_detected_frames": 16
+}

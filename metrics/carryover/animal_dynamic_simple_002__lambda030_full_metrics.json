@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/animal_dynamic_simple_002__lambda030.mp4",
+  "prompt_id": "animal_dynamic_simple_002",
+  "prompt": "A bird taking off from a tree branch",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9129198158428456,
+    "std": 0.021276762410092315,
+    "min": 0.8676597256366582,
+    "max": 0.9427235651423697
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.7518895822665453,
+    "std": 0.06568540682927335,
+    "min": 0.695348706694511,
+    "max": 0.8997676451414187
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 6.665112336476644,
+    "std": 1.6488586590298895,
+    "min": 4.643576145172119,
+    "max": 10.770037651062012
+  },
+  "lpips_consecutive": {
+    "mean": 0.07530592779318492,
+    "std": 0.015238427229503283,
+    "min": 0.05438864231109619,
+    "max": 0.1121840849518776
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.1923248291015625,
+    "std": 0.04573414023781482,
+    "min": 0.09075114130973816,
+    "max": 0.2323009967803955
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.2964661195874214,
+    "std": 0.006943552251704576,
+    "min": 0.28091034293174744,
+    "max": 0.3031351864337921
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9929015119870503,
+    "std": 0.006559586108659455,
+    "min": 0.9745232462882996,
+    "max": 0.9979104995727539
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9627461115519206,
+    "std": 0.009122475835793219,
+    "min": 0.9500479102134705,
+    "max": 0.9808310270309448
+  }
+}

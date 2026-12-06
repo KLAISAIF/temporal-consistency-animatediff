@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/pilot_animal_001__lambda030.mp4",
+  "prompt_id": "pilot_animal_001",
+  "prompt": "A golden retriever running across a grassy field",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9300443917700709,
+    "std": 0.016445834225144413,
+    "min": 0.904127782614876,
+    "max": 0.952404483821649
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.8423074628624547,
+    "std": 0.06138684538691474,
+    "min": 0.761238432289589,
+    "max": 0.9505614990137206
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 3.252179718017578,
+    "std": 0.7716299144658757,
+    "min": 2.29632830619812,
+    "max": 4.785863399505615
+  },
+  "lpips_consecutive": {
+    "mean": 0.07639063323537508,
+    "std": 0.015910878263308163,
+    "min": 0.050097983330488205,
+    "max": 0.09694627672433853
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.1458112671971321,
+    "std": 0.04385273605274086,
+    "min": 0.058704957365989685,
+    "max": 0.20573130249977112
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.351258959621191,
+    "std": 0.005258165225977361,
+    "min": 0.34347307682037354,
+    "max": 0.361572802066803
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9800791501998901,
+    "std": 0.009393624206234722,
+    "min": 0.965134859085083,
+    "max": 0.9921711087226868
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9635228594144185,
+    "std": 0.013936022013667074,
+    "min": 0.9207348227500916,
+    "max": 0.9771368503570557
+  }
+}

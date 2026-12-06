@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/scene_dynamic_detailed_001__lambda020.mp4",
+  "prompt_id": "scene_dynamic_detailed_001",
+  "prompt": "A stormy ocean with waves crashing against dark rocks, cloudy sky, dramatic lighting",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9042371665333576,
+    "std": 0.010286285479352435,
+    "min": 0.8892621162343315,
+    "max": 0.9207456589640538
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.761962455983513,
+    "std": 0.06791381590781895,
+    "min": 0.6897263365486825,
+    "max": 0.9153318076657954
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 4.68686908086141,
+    "std": 0.6595742643913837,
+    "min": 3.8117878437042236,
+    "max": 6.3725409507751465
+  },
+  "lpips_consecutive": {
+    "mean": 0.11136879573265711,
+    "std": 0.015217681399693803,
+    "min": 0.08858570456504822,
+    "max": 0.14755545556545258
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.2412748912970225,
+    "std": 0.05685138314369861,
+    "min": 0.12273985147476196,
+    "max": 0.3044268786907196
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.311621081084013,
+    "std": 0.004437918953559196,
+    "min": 0.307020366191864,
+    "max": 0.32352888584136963
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.996436882019043,
+    "std": 0.0018626149513249035,
+    "min": 0.9927468299865723,
+    "max": 0.9986804723739624
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9877133170763651,
+    "std": 0.0034953065749912045,
+    "min": 0.9807862639427185,
+    "max": 0.9940090179443359
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/animal_smooth_simple_002__lambda050.mp4",
+  "prompt_id": "animal_smooth_simple_002",
+  "prompt": "A cat moving across a wooden floor",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.932183119483529,
+    "std": 0.016727283822254475,
+    "min": 0.9088435057222354,
+    "max": 0.9629642986298482
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.8338814232586362,
+    "std": 0.03526755799261931,
+    "min": 0.8020344877453303,
+    "max": 0.9141955740328259
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 5.653196620941162,
+    "std": 1.2232224101876654,
+    "min": 3.1606101989746094,
+    "max": 7.194456577301025
+  },
+  "lpips_consecutive": {
+    "mean": 0.06593083143234253,
+    "std": 0.01312558130411675,
+    "min": 0.04044593125581741,
+    "max": 0.0840882658958435
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.14648127158482868,
+    "std": 0.0270872787339401,
+    "min": 0.0840882658958435,
+    "max": 0.17039749026298523
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.35625584051012993,
+    "std": 0.007180130843417865,
+    "min": 0.33444321155548096,
+    "max": 0.3643432557582855
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9907222747802734,
+    "std": 0.005775775887468275,
+    "min": 0.9745410680770874,
+    "max": 0.9978736639022827
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9732343077659606,
+    "std": 0.007068155831501626,
+    "min": 0.9610673785209656,
+    "max": 0.9899648427963257
+  }
+}

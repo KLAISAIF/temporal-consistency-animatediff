@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_baseline/scene_static_detailed_002.mp4",
+  "prompt_id": "scene_static_detailed_002",
+  "prompt": "A city street at night with wet pavement and glowing signs, no people",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9242078543511052,
+    "std": 0.019802122943096873,
+    "min": 0.8834422959524949,
+    "max": 0.9493993410276832
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.8902372955144638,
+    "std": 0.025028259584139356,
+    "min": 0.8481099047011765,
+    "max": 0.9259458777846237
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 4.836341110865275,
+    "std": 1.151512738116567,
+    "min": 3.2702369689941406,
+    "max": 7.340067386627197
+  },
+  "lpips_consecutive": {
+    "mean": 0.06939946512381236,
+    "std": 0.015032930675139363,
+    "min": 0.04520012438297272,
+    "max": 0.09459809958934784
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.09532565772533416,
+    "std": 0.01869071694248289,
+    "min": 0.06529420614242554,
+    "max": 0.12491258978843689
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.33140311390161514,
+    "std": 0.0026822824553859653,
+    "min": 0.32439571619033813,
+    "max": 0.33543941378593445
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9934540390968323,
+    "std": 0.0026931754824674496,
+    "min": 0.9874204397201538,
+    "max": 0.9966031908988953
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9869428634643554,
+    "std": 0.003868606716712654,
+    "min": 0.9782522320747375,
+    "max": 0.9945908784866333
+  }
+}

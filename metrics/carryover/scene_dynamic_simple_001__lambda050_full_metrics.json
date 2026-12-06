@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/scene_dynamic_simple_001__lambda050.mp4",
+  "prompt_id": "scene_dynamic_simple_001",
+  "prompt": "A waterfall flowing over rocks",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9433327920684917,
+    "std": 0.006695202044615899,
+    "min": 0.9298349533303124,
+    "max": 0.9518372133915082
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.914140437006482,
+    "std": 0.011620118582548307,
+    "min": 0.8989261274745429,
+    "max": 0.9369549878003354
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 3.208594544728597,
+    "std": 0.7067352089678522,
+    "min": 2.2716712951660156,
+    "max": 4.978096008300781
+  },
+  "lpips_consecutive": {
+    "mean": 0.06084556480248769,
+    "std": 0.008378050595700149,
+    "min": 0.04904550313949585,
+    "max": 0.07820231467485428
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.09619629432757695,
+    "std": 0.013304318208332935,
+    "min": 0.07004956156015396,
+    "max": 0.1152859777212143
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.29216209799051285,
+    "std": 0.0012424782862516244,
+    "min": 0.28962239623069763,
+    "max": 0.2940588891506195
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9983460823694865,
+    "std": 0.000981871517058227,
+    "min": 0.9963193535804749,
+    "max": 0.9994621872901917
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9964878559112549,
+    "std": 0.0011967579930073893,
+    "min": 0.9947254657745361,
+    "max": 0.9986926317214966
+  }
+}

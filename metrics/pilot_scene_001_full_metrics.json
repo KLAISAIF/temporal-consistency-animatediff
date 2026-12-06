@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_baseline/pilot_scene_001.mp4",
+  "prompt_id": "pilot_scene_001",
+  "prompt": "A candle flame in a dark room, gentle flicker",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9770705891420649,
+    "std": 0.0025160253304998075,
+    "min": 0.9730177790977903,
+    "max": 0.9801371339199788
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.9775885601865786,
+    "std": 0.002966111808633867,
+    "min": 0.97271492224044,
+    "max": 0.984199175403463
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 3.197580027580261,
+    "std": 1.1028363116807136,
+    "min": 1.9705835580825806,
+    "max": 5.528379917144775
+  },
+  "lpips_consecutive": {
+    "mean": 0.16200161178906758,
+    "std": 0.009316415683795466,
+    "min": 0.1455598771572113,
+    "max": 0.17569077014923096
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.16981691718101502,
+    "std": 0.017758145752269115,
+    "min": 0.1267733871936798,
+    "max": 0.19658313691616058
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.30399585887789726,
+    "std": 0.0010374441156143343,
+    "min": 0.3022269606590271,
+    "max": 0.3058431148529053
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.995893410841624,
+    "std": 0.00474713758392699,
+    "min": 0.9804970026016235,
+    "max": 0.998908519744873
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9853225747744242,
+    "std": 0.005366002283466605,
+    "min": 0.9773997664451599,
+    "max": 0.9959210753440857
+  }
+}

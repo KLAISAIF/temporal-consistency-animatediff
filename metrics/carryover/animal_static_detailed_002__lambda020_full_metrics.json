@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/animal_static_detailed_002__lambda020.mp4",
+  "prompt_id": "animal_static_detailed_002",
+  "prompt": "A white bird perched on a branch in a quiet forest, detailed feathers",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9281417633882217,
+    "std": 0.017906112659993395,
+    "min": 0.9000959170148167,
+    "max": 0.9618378264293185
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.7010297317911682,
+    "std": 0.17179875801091346,
+    "min": 0.44477001567087804,
+    "max": 0.9618378264293185
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 7.850918865203857,
+    "std": 1.4300308083572175,
+    "min": 4.7933349609375,
+    "max": 10.080145835876465
+  },
+  "lpips_consecutive": {
+    "mean": 0.0678589552640915,
+    "std": 0.01304315671078375,
+    "min": 0.04803582280874252,
+    "max": 0.09640590846538544
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.22085211177666983,
+    "std": 0.11138516334118682,
+    "min": 0.05099804699420929,
+    "max": 0.38843369483947754
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.34609644673764706,
+    "std": 0.004808499031507245,
+    "min": 0.3379254937171936,
+    "max": 0.35418960452079773
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9969996571540832,
+    "std": 0.00138499418856072,
+    "min": 0.9934368133544922,
+    "max": 0.998725175857544
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9897148569424947,
+    "std": 0.005837963134999562,
+    "min": 0.9813704490661621,
+    "max": 0.9980135560035706
+  }
+}

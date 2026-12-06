@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover_midframe/animal_dynamic_simple_001__lambda050.mp4",
+  "prompt_id": "animal_dynamic_simple_001",
+  "prompt": "A golden retriever running across a grassy field",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9399911807531705,
+    "std": 0.010973961038984958,
+    "min": 0.9226086194757985,
+    "max": 0.9558294299408144
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.8929701929834385,
+    "std": 0.03142639346155023,
+    "min": 0.8515080607534352,
+    "max": 0.9551932678164797
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 2.897099161148071,
+    "std": 0.6238105199352866,
+    "min": 2.04669189453125,
+    "max": 4.292764186859131
+  },
+  "lpips_consecutive": {
+    "mean": 0.07664012834429741,
+    "std": 0.01254754330106995,
+    "min": 0.055512189865112305,
+    "max": 0.10247384756803513
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.15132014354070028,
+    "std": 0.045151349313549714,
+    "min": 0.07234136760234833,
+    "max": 0.21151307225227356
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.33511585369706154,
+    "std": 0.00931026053549468,
+    "min": 0.3169610798358917,
+    "max": 0.35499516129493713
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9906001647313436,
+    "std": 0.004149106765757722,
+    "min": 0.9812503457069397,
+    "max": 0.995989978313446
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9675777514775594,
+    "std": 0.008729768146908082,
+    "min": 0.9549310207366943,
+    "max": 0.9896526336669922
+  }
+}

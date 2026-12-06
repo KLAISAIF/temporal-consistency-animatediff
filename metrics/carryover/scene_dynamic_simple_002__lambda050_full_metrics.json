@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/scene_dynamic_simple_002__lambda050.mp4",
+  "prompt_id": "scene_dynamic_simple_002",
+  "prompt": "A busy street with cars moving through an intersection",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9484534788263109,
+    "std": 0.005229502469950284,
+    "min": 0.9396771033703892,
+    "max": 0.9597514317455026
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.9227118262768876,
+    "std": 0.008490353251615632,
+    "min": 0.9143226105064209,
+    "max": 0.9396771033703892
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 5.057267030080159,
+    "std": 1.0889747427691479,
+    "min": 4.0488104820251465,
+    "max": 8.014328002929688
+  },
+  "lpips_consecutive": {
+    "mean": 0.053996437291304274,
+    "std": 0.006679380392349563,
+    "min": 0.04184341058135033,
+    "max": 0.07046182453632355
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.0831908792257309,
+    "std": 0.009447617354273961,
+    "min": 0.06481518596410751,
+    "max": 0.09423394501209259
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.28449629060924053,
+    "std": 0.002227652764176837,
+    "min": 0.28005340695381165,
+    "max": 0.28989124298095703
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9933858394622803,
+    "std": 0.0038510576509753073,
+    "min": 0.9859786629676819,
+    "max": 0.9979690313339233
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9933170596758525,
+    "std": 0.0016623340180014793,
+    "min": 0.990044116973877,
+    "max": 0.9959638714790344
+  }
+}

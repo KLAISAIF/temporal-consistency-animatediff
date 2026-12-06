@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/scene_smooth_detailed_001__lambda020.mp4",
+  "prompt_id": "scene_smooth_detailed_001",
+  "prompt": "A camera slowly tracks through a library aisle, shelves filled with books, warm lighting",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.8152982598052564,
+    "std": 0.023931639979441362,
+    "min": 0.767094421178628,
+    "max": 0.8500829461542782
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.4738513249693277,
+    "std": 0.16321681023019954,
+    "min": 0.31487832003509547,
+    "max": 0.839465687458291
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 12.499303563435872,
+    "std": 1.4316081908968237,
+    "min": 10.771540641784668,
+    "max": 15.60970401763916
+  },
+  "lpips_consecutive": {
+    "mean": 0.10400727540254592,
+    "std": 0.012419665330287304,
+    "min": 0.08445585519075394,
+    "max": 0.12453658878803253
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.33433531324068705,
+    "std": 0.11845883798381857,
+    "min": 0.09860318899154663,
+    "max": 0.4597165882587433
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.33155398815870285,
+    "std": 0.0049677435093893,
+    "min": 0.32284680008888245,
+    "max": 0.3410559296607971
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.996211580435435,
+    "std": 0.0014495765117630798,
+    "min": 0.9939978718757629,
+    "max": 0.9983879923820496
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.983292555809021,
+    "std": 0.007673354711386946,
+    "min": 0.9671694040298462,
+    "max": 0.9951726198196411
+  }
+}

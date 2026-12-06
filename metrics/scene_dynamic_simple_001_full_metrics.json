@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_baseline/scene_dynamic_simple_001.mp4",
+  "prompt_id": "scene_dynamic_simple_001",
+  "prompt": "A waterfall flowing over rocks",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.8313520010323009,
+    "std": 0.009003674441152604,
+    "min": 0.8160003740084377,
+    "max": 0.8471076049166876
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.7758339393157715,
+    "std": 0.0220758748278548,
+    "min": 0.7515260517172759,
+    "max": 0.8332516242139864
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 6.37910057703654,
+    "std": 0.4322701971740268,
+    "min": 5.602301120758057,
+    "max": 7.020885467529297
+  },
+  "lpips_consecutive": {
+    "mean": 0.1270246058702469,
+    "std": 0.006711341868349456,
+    "min": 0.11416196078062057,
+    "max": 0.13895408809185028
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.17183955709139506,
+    "std": 0.015872805618298215,
+    "min": 0.135778546333313,
+    "max": 0.1905621439218521
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.27911494486033916,
+    "std": 0.0018094425449336625,
+    "min": 0.2753423750400543,
+    "max": 0.2813416123390198
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9969759146372478,
+    "std": 0.001110445819207393,
+    "min": 0.9949572086334229,
+    "max": 0.99835604429245
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9966123580932618,
+    "std": 0.0008940263525368483,
+    "min": 0.9945628643035889,
+    "max": 0.997610330581665
+  }
+}

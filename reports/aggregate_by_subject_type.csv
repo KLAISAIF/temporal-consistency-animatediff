@@ -1,0 +1,4 @@
+subject_category,ssim_consecutive_mean,ssim_anchor_mean,lpips_consecutive_mean,lpips_anchor_mean,clip_prompt_similarity_mean,clip_frame_to_frame_similarity_mean,clip_anchor_similarity_mean,flow_error_proxy_mean,arcface_identity_anchor_mean
+animal,0.8178,0.5767,0.1345,0.2803,0.3325,0.9891,0.9633,9.5713,
+human,0.8983,0.8095,0.1099,0.1893,0.3025,0.9913,0.974,6.2768,0.5573
+object_scene,0.8345,0.7219,0.1383,0.2339,0.3097,0.9934,0.9844,9.5161,

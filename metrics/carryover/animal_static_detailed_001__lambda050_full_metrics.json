@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/animal_static_detailed_001__lambda050.mp4",
+  "prompt_id": "animal_static_detailed_001",
+  "prompt": "A brown rabbit sitting in grass near small flowers, soft morning light",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.982272602240669,
+    "std": 0.0053608984681074575,
+    "min": 0.9706136299628579,
+    "max": 0.9888651838503123
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.956641339650857,
+    "std": 0.01356600475631077,
+    "min": 0.943528225062534,
+    "max": 0.9797280498188353
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 1.5790065368016561,
+    "std": 0.46475943126323316,
+    "min": 1.0028432607650757,
+    "max": 2.4831275939941406
+  },
+  "lpips_consecutive": {
+    "mean": 0.03351941977938016,
+    "std": 0.007739098787085012,
+    "min": 0.02134893462061882,
+    "max": 0.046250127255916595
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.061819842706123986,
+    "std": 0.012082632019270744,
+    "min": 0.042542003095149994,
+    "max": 0.0766260102391243
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.30649840645492077,
+    "std": 0.0017620343798858808,
+    "min": 0.3024027347564697,
+    "max": 0.3087286353111267
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9986454526583354,
+    "std": 0.0008474017373457775,
+    "min": 0.9967594146728516,
+    "max": 0.9994257688522339
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9959154009819031,
+    "std": 0.001888310647307104,
+    "min": 0.9917564392089844,
+    "max": 0.9982406497001648
+  }
+}

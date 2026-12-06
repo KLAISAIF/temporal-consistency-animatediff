@@ -1,0 +1,31 @@
+# Pinned versions known to work on Vast.ai RTX 3090 instances with CUDA driver >= 11.8.
+# These were validated 2026-06-05 after newer auto-resolved versions failed:
+#   - torch 2.12 needs CUDA driver >= 12.4 (many Vast hosts ship 12.0/12.2)
+#   - transformers 5.x needs torch.float8_e8m0fnu (only in torch >= 2.5)
+#   - diffusers 0.38 attention_dispatch uses PEP 604 syntax that torch 2.4 _custom_op can't parse
+# If you change ANY of these, re-run the full import check in scripts/.
+#
+# Installation note: when installing torch on Vast, use the cu118 wheel for portability:
+#   pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cu118
+# THEN run: pip install -r requirements.txt  (which skips torch/torchvision since they're already pinned).
+
+torch==2.4.1
+torchvision==0.19.1
+diffusers==0.31.0
+transformers==4.46.3
+tokenizers>=0.20,<0.21
+huggingface_hub>=0.27,<1.0
+accelerate>=0.30,<1.0
+safetensors>=0.4,<0.5
+imageio
+imageio-ffmpeg
+numpy<2.0
+pandas
+pillow
+scikit-image
+scipy
+opencv-python
+lpips
+open-clip-torch
+insightface
+onnxruntime

@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_baseline/scene_smooth_simple_001.mp4",
+  "prompt_id": "scene_smooth_simple_001",
+  "prompt": "A camera slowly moves through a modern living room",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.8839615398096076,
+    "std": 0.024213237923251023,
+    "min": 0.8265437955677516,
+    "max": 0.922305743727797
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.7254673930857692,
+    "std": 0.11403348848554692,
+    "min": 0.5779091433740603,
+    "max": 0.922305743727797
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 8.824722480773925,
+    "std": 2.1629082701033413,
+    "min": 5.409715175628662,
+    "max": 13.643052101135254
+  },
+  "lpips_consecutive": {
+    "mean": 0.1416897440950076,
+    "std": 0.019222871366829788,
+    "min": 0.10422661900520325,
+    "max": 0.18327409029006958
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.2600045437614123,
+    "std": 0.09200640690085893,
+    "min": 0.11865239590406418,
+    "max": 0.3839907646179199
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.3115182835608721,
+    "std": 0.005330582711408875,
+    "min": 0.30469030141830444,
+    "max": 0.32393157482147217
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9933091998100281,
+    "std": 0.006171589157898207,
+    "min": 0.9717902541160583,
+    "max": 0.9970930814743042
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9749217867851258,
+    "std": 0.0073703161892913795,
+    "min": 0.9595025777816772,
+    "max": 0.9855241179466248
+  }
+}

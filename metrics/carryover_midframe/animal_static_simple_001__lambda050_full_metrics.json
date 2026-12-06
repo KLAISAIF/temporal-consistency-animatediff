@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover_midframe/animal_static_simple_001__lambda050.mp4",
+  "prompt_id": "animal_static_simple_001",
+  "prompt": "A cat sitting on a sofa, looking at the camera",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9572510233502282,
+    "std": 0.009481085790266238,
+    "min": 0.9258107574306363,
+    "max": 0.9654344107183387
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.9098505506846747,
+    "std": 0.008139831301782656,
+    "min": 0.8997600798778098,
+    "max": 0.9258107574306363
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 2.476400677363078,
+    "std": 0.623395569051692,
+    "min": 1.7515360116958618,
+    "max": 3.9424846172332764
+  },
+  "lpips_consecutive": {
+    "mean": 0.08917277455329894,
+    "std": 0.011024035004910069,
+    "min": 0.07435239106416702,
+    "max": 0.11359059065580368
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.12694915930430095,
+    "std": 0.013353016941430977,
+    "min": 0.10123404115438461,
+    "max": 0.14552073180675507
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.30575275979936123,
+    "std": 0.0035510147067976438,
+    "min": 0.2992466390132904,
+    "max": 0.31323984265327454
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9943471193313599,
+    "std": 0.002575639362042581,
+    "min": 0.9888782501220703,
+    "max": 0.9984757304191589
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9861812909444173,
+    "std": 0.0038806283642662037,
+    "min": 0.9795005321502686,
+    "max": 0.9918712973594666
+  }
+}

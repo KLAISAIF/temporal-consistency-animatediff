@@ -1,0 +1,31 @@
+# Generated video outputs — regenerate from the pinned prompts + seeds:
+#   python scripts/run_baseline_batch.py
+# 644 MB in total, which is why they are not tracked here.
+videos_baseline/
+videos_by_prompt/
+videos_carryover/
+videos_carryover_midframe/
+
+# Demo assets (22 MB of figures and clips) and the page that depends on them
+demo_for_professor/assets/
+demo_for_professor/KLAI SAIF - Research Demo.html
+
+# Third-party material — not ours to publish
+*freind*
+*friend*
+_friend_report_unpacked/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Word/Office lock files
+~$*
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

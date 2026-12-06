@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>IP-Adapter Carry-Over — Animated Pipeline</title>
+<style>
+:root {
+  --navy: #1B2A4A;
+  --navy2: #1F3864;
+  --navy3: #2E4270;
+  --blue: #2E5C99;
+  --teal: #0EA5E9;
+  --teal-pale: #E0F2FE;
+  --green: #16A34A;
+  --green-pale: #DCFCE7;
+  --red: #DC2626;
+  --amber: #D97706;
+  --amber-pale: #FEF3C7;
+  --ink: #1E293B;
+  --body: #334155;
+  --muted: #64748B;
+  --subtle: #94A3B8;
+  --line: #E2E8F0;
+  --panel: #F8FAFC;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--panel);
+  color: var(--body);
+  line-height: 1.5;
+}
+header {
+  background: var(--navy);
+  color: white;
+  padding: 18px 32px;
+}
+header h1 { font-size: 22px; font-weight: 800; }
+header p { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+.wrap { max-width: 1380px; margin: 0 auto; padding: 24px 32px; }
+
+.stage {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
+svg.diagram {
+  width: 100%;
+  height: 520px;
+  display: block;
+}
+
+/* The component boxes */
+.box {
+  fill: white;
+  stroke: var(--line);
+  stroke-width: 1.5;
+  transition: stroke 0.4s, stroke-width 0.4s, filter 0.4s;
+}
+.box.active {
+  stroke: var(--teal);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 10px rgba(14,165,233,0.5));
+  animation: gentle-pulse 2.4s ease-in-out infinite;
+}
+.box.done {
+  stroke: var(--green);
+  stroke-width: 2;
+}
+@keyframes gentle-pulse {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(14,165,233,0.35)); }
+  50%      { filter: drop-shadow(0 0 14px rgba(14,165,233,0.65)); }
+}
+.box-label {
+  fill: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: inherit;
+  pointer-events: none;
+}
+.box-sub {
+  fill: var(--muted);
+  font-size: 10px;
+  text-anchor: middle;
+  font-family: inherit;
+  pointer-events: none;
+}
+.box-icon {
+  fill: var(--navy);
+  font-size: 22px;
+  text-anchor: middle;
+  font-family: inherit;
+  pointer-events: none;
+}
+
+/* The flow arrows */
+.arrow {
+  stroke: var(--subtle);
+  stroke-width: 1.5;
+  fill: none;
+  marker-end: url(#arrowhead);
+  transition: stroke 0.3s, stroke-width 0.3s, opacity 0.3s;
+}
+.arrow.active {
+  stroke: var(--teal);
+  stroke-width: 3;
+  stroke-dasharray: 8 5;
+  animation: dash-flow 1.2s linear infinite;
+}
+.arrow.image-path {
+  stroke: var(--green);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+  opacity: 0.55;
+}
+.arrow.image-path.active {
+  stroke: var(--green);
+  stroke-width: 3;
+  stroke-dasharray: 8 5;
+  opacity: 1;
+  animation: dash-flow 1.2s linear infinite;
+}
+@keyframes dash-flow {
+  to { stroke-dashoffset: -26; }
+}
+
+/* Travelling particles to show data flow */
+.particle {
+  fill: var(--teal);
+  opacity: 0;
+}
+.particle.image {
+  fill: var(--green);
+}
+
+/* Frame strip showing 16 frames */
+.frame {
+  fill: #E2E8F0;
+  stroke: var(--line);
+  transition: fill 0.4s, stroke 0.4s, stroke-width 0.4s;
+}
+.frame.active {
+  fill: var(--teal-pale);
+  stroke: var(--teal);
+}
+.frame.first {
+  fill: var(--green-pale);
+  stroke: var(--green);
+  stroke-width: 2.5;
+  animation: gentle-pulse 2s ease-in-out infinite;
+}
+
+/* Description panel */
+.description {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 22px;
+  min-height: 110px;
+  transition: opacity 0.35s;
+}
+.description.fade { opacity: 0.15; }
+.description .step-num {
+  display: inline-block;
+  background: var(--navy);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  letter-spacing: 0.6px;
+}
+.description h3 {
+  font-size: 17px;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.description p {
+  font-size: 13.5px;
+  color: var(--body);
+}
+.description .meta {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: white;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+button {
+  background: var(--navy);
+  color: white;
+  border: 0;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+button:hover { background: var(--navy2); }
+button.secondary {
+  background: white;
+  color: var(--navy);
+  border: 1px solid var(--line);
+}
+button.secondary:hover { background: var(--panel); }
+.progress {
+  flex: 1;
+  height: 8px;
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--green));
+  width: 0%;
+  transition: width 0.3s;
+}
+.lambda-slider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+.lambda-slider label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.lambda-slider input {
+  width: 140px;
+}
+.lambda-value {
+  font-family: monospace;
+  font-size: 13px;
+  color: var(--blue);
+  font-weight: 700;
+  min-width: 36px;
+}
+.step-counter {
+  font-size: 12px;
+  color: var(--muted);
+  font-family: monospace;
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  gap: 18px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  align-items: center;
+}
+.legend .swatch {
+  display: inline-block;
+  width: 24px;
+  height: 3px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.legend .swatch.text { background: var(--teal); }
+.legend .swatch.image { background: var(--green); }
+.legend .swatch.frozen { background: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>IP-Adapter Carry-Over — Animated Pipeline</h1>
+  <p>How a single reference image bias all 16 frames of an AnimateDiff re-generation, without retraining any weight.</p>
+</header>
+
+<div class="wrap">
+
+  <!-- The animated SVG diagram -->
+  <div class="stage">
+    <svg class="diagram" viewBox="0 0 1320 520" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3"
+                orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L0,6 L9,3 z" fill="var(--subtle)"/>
+        </marker>
+        <marker id="arrowhead-teal" markerWidth="10" markerHeight="10" refX="9" refY="3"
+                orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L0,6 L9,3 z" fill="var(--teal)"/>
+        </marker>
+        <marker id="arrowhead-green" markerWidth="10" markerHeight="10" refX="9" refY="3"
+                orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L0,6 L9,3 z" fill="var(--green)"/>
+        </marker>
+      </defs>
+
+      <!-- ===== TOP ROW: Text path ===== -->
+      <!-- Prompt -->
+      <g id="g-prompt">
+        <rect class="box" id="box-prompt" x="20" y="40" width="180" height="80" rx="10"/>
+        <text class="box-icon" x="110" y="68">"</text>
+        <text class="box-label" x="110" y="92">Text Prompt</text>
+        <text class="box-sub" x="110" y="108">"A horse galloping..."</text>
+      </g>
+
+      <!-- Text encoder -->
+      <g id="g-text-enc">
+        <rect class="box" id="box-text-enc" x="240" y="40" width="170" height="80" rx="10"/>
+        <text class="box-label" x="325" y="76">CLIP Text Encoder</text>
+        <text class="box-sub" x="325" y="94">(frozen)</text>
+        <text class="box-sub" x="325" y="108">→ 768-dim embedding</text>
+      </g>
+
+      <!-- Arrow prompt -> text encoder -->
+      <path class="arrow" id="arr-1" d="M 200 80 L 240 80"/>
+
+      <!-- ===== MIDDLE: Reference image flow (top right) ===== -->
+      <g id="g-frame0">
+        <rect class="box" id="box-frame0" x="20" y="180" width="180" height="80" rx="10"/>
+        <text class="box-icon" x="110" y="208">📷</text>
+        <text class="box-label" x="110" y="232">Frame 0 of Baseline</text>
+        <text class="box-sub" x="110" y="248">(reference image PNG)</text>
+      </g>
+
+      <g id="g-image-enc">
+        <rect class="box" id="box-image-enc" x="240" y="180" width="170" height="80" rx="10"/>
+        <text class="box-label" x="325" y="216">CLIP Image Encoder</text>
+        <text class="box-sub" x="325" y="234">(ViT-H, frozen)</text>
+        <text class="box-sub" x="325" y="248">→ 1024-dim embedding</text>
+      </g>
+
+      <path class="arrow image-path" id="arr-2" d="M 200 220 L 240 220"/>
+
+      <!-- IP-Adapter projection -->
+      <g id="g-ip-proj">
+        <rect class="box" id="box-ip-proj" x="450" y="180" width="180" height="80" rx="10"/>
+        <text class="box-label" x="540" y="210">IP-Adapter</text>
+        <text class="box-label" x="540" y="226">Image Projection</text>
+        <text class="box-sub" x="540" y="244">(pretrained, frozen)</text>
+        <text class="box-sub" x="540" y="256">→ 16 image tokens</text>
+      </g>
+      <path class="arrow image-path" id="arr-3" d="M 410 220 L 450 220"/>
+
+      <!-- ===== U-NET in the centre ===== -->
+      <g id="g-unet">
+        <rect class="box" id="box-unet" x="700" y="100" width="280" height="220" rx="12"/>
+        <text class="box-label" x="840" y="130" style="font-size:14px;">AnimateDiff U-Net</text>
+        <text class="box-sub" x="840" y="148">SD-1.5 base + Motion Adapter</text>
+        <text class="box-sub" x="840" y="162" style="fill:var(--green);font-weight:700;">(frozen weights)</text>
+
+        <!-- Internal blocks -->
+        <rect x="730" y="180" width="220" height="28" rx="4"
+              fill="var(--teal-pale)" stroke="var(--teal)" stroke-width="0.5"/>
+        <text class="box-sub" x="840" y="198" style="font-size:11px;">Spatial Self-Attention</text>
+
+        <rect x="730" y="214" width="220" height="32" rx="4"
+              id="box-cross-attn"
+              fill="white" stroke="var(--blue)" stroke-width="1.5"/>
+        <text class="box-sub" x="840" y="234" style="font-size:11px;font-weight:700;">Cross-Attention  ⇐ TEXT + IMAGE</text>
+
+        <rect x="730" y="252" width="220" height="28" rx="4"
+              fill="var(--amber-pale)" stroke="var(--amber)" stroke-width="0.5"/>
+        <text class="box-sub" x="840" y="270" style="font-size:11px;">Motion Module (temporal attn.)</text>
+
+        <text class="box-sub" x="840" y="298" style="font-size:10px;">× many layers</text>
+      </g>
+
+      <!-- Arrow text -> U-Net -->
+      <path class="arrow" id="arr-4" d="M 410 80 Q 530 80 530 140 L 700 140"/>
+      <text x="535" y="135" class="box-sub" style="font-size:11px;text-anchor:start;">text tokens</text>
+
+      <!-- Arrow IP-Adapter -> U-Net (the carry-over injection!) -->
+      <path class="arrow image-path" id="arr-5" d="M 630 220 L 700 230"/>
+      <text x="635" y="245" class="box-sub" style="font-size:11px;text-anchor:start;fill:var(--green);font-weight:700;">image tokens × λ</text>
+
+      <!-- ===== Noise input (left of U-Net) ===== -->
+      <g id="g-noise">
+        <rect class="box" id="box-noise" x="450" y="340" width="180" height="70" rx="10"/>
+        <text class="box-label" x="540" y="370">Noise (seed = fixed)</text>
+        <text class="box-sub" x="540" y="388">16 × 4 × 64 × 64 latent</text>
+        <text class="box-sub" x="540" y="402">(same as baseline)</text>
+      </g>
+      <path class="arrow" id="arr-6" d="M 630 375 Q 670 375 700 320"/>
+
+      <!-- ===== Output frames ===== -->
+      <g id="g-output">
+        <rect class="box" id="box-output" x="1020" y="100" width="280" height="220" rx="12"/>
+        <text class="box-label" x="1160" y="128" style="font-size:14px;">Output Video</text>
+        <text class="box-sub" x="1160" y="146">16 frames at 512×512</text>
+
+        <!-- 4×4 grid of frames -->
+        <g id="output-frames">
+          <!-- Will be drawn by JS -->
+        </g>
+      </g>
+
+      <!-- Arrow U-Net -> output -->
+      <path class="arrow" id="arr-7" d="M 980 210 L 1020 210"/>
+
+      <!-- ===== Lambda gate visual (above the image-path arrow) ===== -->
+      <g id="g-lambda-gate">
+        <circle id="gate-circle" cx="665" cy="220" r="14" fill="white" stroke="var(--green)" stroke-width="2"/>
+        <text id="gate-text" x="665" y="225" class="box-label" style="font-size:11px;fill:var(--green);">λ</text>
+      </g>
+
+      <!-- Comparison labels for end state -->
+      <g id="g-comparison" style="opacity:0;">
+        <rect x="700" y="350" width="280" height="50" rx="6"
+              fill="var(--green-pale)" stroke="var(--green)" stroke-width="1.5"/>
+        <text x="840" y="372" class="box-label" style="fill:var(--green);">FINAL RESULT</text>
+        <text x="840" y="390" class="box-sub" style="font-size:11px;">
+          LPIPS −36% · ArcFace +24% · Flow −46%  (at λ = 0.7)
+        </text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Description -->
+  <div class="description" id="description-box">
+    <span class="step-num" id="step-num">STEP 0 / 12</span>
+    <h3 id="step-title">Press Play to start</h3>
+    <p id="step-body">This animation walks through how a single reference image (frame 0 of a baseline video) is fed through CLIP and IP-Adapter, then injected into every cross-attention block of the AnimateDiff U-Net during a second generation pass. The base model is never retrained.</p>
+    <p class="meta" id="step-meta"></p>
+  </div>
+
+  <!-- Controls — auto-plays on load; controls are optional -->
+  <div class="controls">
+    <button id="btn-play">❚❚ Pause</button>
+    <button id="btn-step" class="secondary">Step →</button>
+    <button id="btn-reset" class="secondary">Restart</button>
+    <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="step-counter" id="step-counter">0 / 12</div>
+    <div class="lambda-slider">
+      <label>IP-Adapter scale λ:</label>
+      <input type="range" id="lambda" min="0" max="100" value="70"/>
+      <span class="lambda-value" id="lambda-value">0.70</span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><span class="swatch text"></span>Text-conditioning path</span>
+    <span><span class="swatch image"></span>Image-conditioning path (IP-Adapter)</span>
+    <span><span class="swatch frozen"></span>Frozen / unused</span>
+  </div>
+
+</div>
+
+<script>
+// ============================================================
+// Setup: draw the 16 output frames inside the output box
+// ============================================================
+const outputFrames = document.getElementById('output-frames');
+const frameRows = 2, frameCols = 8;
+const frameW = 30, frameH = 38, frameGapX = 5, frameGapY = 8;
+const gridStartX = 1040, gridStartY = 160;
+for (let r = 0; r < frameRows; r++) {
+  for (let c = 0; c < frameCols; c++) {
+    const idx = r * frameCols + c;
+    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rect.setAttribute('x', gridStartX + c * (frameW + frameGapX));
+    rect.setAttribute('y', gridStartY + r * (frameH + frameGapY));
+    rect.setAttribute('width', frameW);
+    rect.setAttribute('height', frameH);
+    rect.setAttribute('rx', 2);
+    rect.setAttribute('class', 'frame');
+    rect.setAttribute('data-frame-index', idx);
+    outputFrames.appendChild(rect);
+    // Frame number label
+    const num = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    num.setAttribute('x', gridStartX + c * (frameW + frameGapX) + frameW/2);
+    num.setAttribute('y', gridStartY + r * (frameH + frameGapY) + frameH/2 + 4);
+    num.setAttribute('text-anchor', 'middle');
+    num.setAttribute('class', 'box-sub');
+    num.setAttribute('style', 'font-size:9px;');
+    num.textContent = idx;
+    outputFrames.appendChild(num);
+  }
+}
+
+// ============================================================
+// State machine — what is highlighted at each step
+// ============================================================
+const STEPS = [
+  {
+    title: "Start: text prompt enters",
+    body: "We begin with a text prompt. In our project, this is one of the 39 prompts from the Sem-1 battery — for example, 'A horse galloping across a meadow'.",
+    meta: "Same prompt used for both baseline and carry-over — identical text input.",
+    active: ['g-prompt'],
+    arrows: [],
+    framesActive: [],
+    showLambda: false,
+    showComparison: false
+  },
+  {
+    title: "Text encoder turns words into numbers",
+    body: "The CLIP text encoder reads the prompt and produces a 768-dimensional embedding — a numerical fingerprint of the prompt's meaning. The encoder is frozen (we never train it).",
+    meta: "Same component used in Stable Diffusion 1.5. No project-specific training.",
+    active: ['g-prompt', 'g-text-enc'],
+    arrows: ['arr-1'],
+    framesActive: [],
+    showLambda: false,
+    showComparison: false
+  },
+  {
+    title: "Random noise + same seed",
+    body: "A noise tensor of shape (16 × 4 × 64 × 64) is created from the same random seed as the baseline. All 16 frames will be denoised in parallel — there is no autoregressive loop.",
+    meta: "Identical seed to baseline → the comparison is paired and controlled.",
+    active: ['g-prompt', 'g-text-enc', 'g-noise'],
+    arrows: ['arr-1'],
+    framesActive: [],
+    showLambda: false,
+    showComparison: false
+  },
+  {
+    title: "Baseline pass — text only conditioning",
+    body: "In the baseline (Semester 1), only the text tokens enter the U-Net's cross-attention. No reference image is used. The motion module ties the 16 frames together temporally.",
+    meta: "Watch the cross-attention block — only the text arrow is active here.",
+    active: ['g-prompt', 'g-text-enc', 'g-noise', 'g-unet'],
+    arrows: ['arr-1', 'arr-4', 'arr-6'],
+    framesActive: [],
+    crossAttn: 'text-only',
+    showLambda: false,
+    showComparison: false
+  },
+  {
+    title: "Baseline output: 16 frames",
+    body: "AnimateDiff produces 16 frames. Visual quality of single frames is good, but across frames things drift — limbs morph, faces shift. This is the Sem-1 baseline that Sem-1 diagnoses.",
+    meta: "Now we take this baseline and re-generate it with carry-over.",
+    active: ['g-unet', 'g-output'],
+    arrows: ['arr-7'],
+    framesActive: [...Array(16).keys()],
+    showLambda: false,
+    showComparison: false
+  },
+  {
+    title: "Extract frame 0 as reference",
+    body: "The carry-over starts here. We extract frame 0 of the baseline video as a 512×512 PNG. This single image will become the visual anchor for the re-generation.",
+    meta: "frame 0 is the natural choice; Extension E3 confirms frame 8 is not better.",
+    active: ['g-frame0', 'g-output'],
+    arrows: [],
+    framesActive: [0],
+    framesFirst: true,
+    showLambda: false,
+    showComparison: false
+  },
+  {
+    title: "CLIP image encoder turns the image into numbers",
+    body: "The reference image is passed through CLIP's image encoder (ViT-H), producing a 1024-dimensional image embedding. Frozen — same encoder used by IP-Adapter's authors during pretraining.",
+    meta: "Note: this is the IMAGE branch of CLIP — different from the text encoder above.",
+    active: ['g-frame0', 'g-image-enc'],
+    arrows: ['arr-2'],
+    framesActive: [0],
+    framesFirst: true,
+    showLambda: false,
+    showComparison: false
+  },
+  {
+    title: "IP-Adapter projection → 16 image tokens",
+    body: "The 1024-dim image embedding is fed through a small learned projection (the actual 'adapter' of IP-Adapter). The output is 16 tokens that look, to the U-Net, like extra prompt tokens.",
+    meta: "These are the only learned IP-Adapter weights — downloaded pretrained, ~45 MB.",
+    active: ['g-frame0', 'g-image-enc', 'g-ip-proj'],
+    arrows: ['arr-2', 'arr-3'],
+    framesActive: [0],
+    framesFirst: true,
+    showLambda: false,
+    showComparison: false
+  },
+  {
+    title: "Carry-over pass — both paths inject in parallel",
+    body: "The U-Net runs again. Cross-attention now receives both text tokens AND image tokens. The two paths run in parallel. The image path is gated by λ (slider on the right).",
+    meta: "Same seed, same prompt, same scheduler — ONLY IP-Adapter is added.",
+    active: ['g-prompt', 'g-text-enc', 'g-image-enc', 'g-ip-proj', 'g-noise', 'g-unet'],
+    arrows: ['arr-1', 'arr-2', 'arr-3', 'arr-4', 'arr-5', 'arr-6'],
+    framesActive: [],
+    crossAttn: 'both',
+    showLambda: true,
+    showComparison: false
+  },
+  {
+    title: "λ controls how loud the image path plays",
+    body: "λ is a single scalar in [0,1]. At λ=0, the image contribution is silent — equivalent to baseline. At λ=1, full image attention. We locked λ=0.7 after Extension E2 confirmed motion is preserved.",
+    meta: "Try the slider on the right → watch the gate symbol change.",
+    active: ['g-ip-proj', 'g-lambda-gate', 'g-unet'],
+    arrows: ['arr-3', 'arr-5'],
+    framesActive: [],
+    crossAttn: 'both',
+    showLambda: true,
+    showComparison: false
+  },
+  {
+    title: "Carry-over output: 16 new frames",
+    body: "AnimateDiff produces 16 carry-over frames. Identity is more stable across frames. Extra-limb hallucinations are reduced. Structural deformations are smaller.",
+    meta: "Frame 0 also tends to resemble the reference more closely than in baseline.",
+    active: ['g-unet', 'g-output'],
+    arrows: ['arr-7'],
+    framesActive: [...Array(16).keys()],
+    framesFirst: false,
+    showLambda: true,
+    showComparison: false
+  },
+  {
+    title: "Result: statistically significant improvement",
+    body: "Compared to baseline on the 39-prompt battery with paired Holm-Bonferroni: LPIPS anchor −36%, ArcFace identity +24%, RAFT flow error −46%. 7 of 9 metrics significantly improved.",
+    meta: "Total cost: ~€2 in compute for the full ablation. Zero training.",
+    active: ['g-output'],
+    arrows: [],
+    framesActive: [...Array(16).keys()],
+    showLambda: true,
+    showComparison: true
+  },
+];
+
+// ============================================================
+// Renderer — apply state of a single step to the DOM
+// ============================================================
+function renderStep(stepIdx) {
+  const step = STEPS[stepIdx];
+
+  // Reset all box highlights
+  document.querySelectorAll('.box').forEach(b => {
+    b.classList.remove('active', 'done');
+  });
+  // Reset arrows
+  document.querySelectorAll('.arrow').forEach(a => {
+    a.classList.remove('active');
+  });
+  // Reset frames
+  document.querySelectorAll('rect.frame').forEach(f => {
+    f.classList.remove('active', 'first');
+  });
+
+  // Activate boxes
+  step.active.forEach(gid => {
+    const g = document.getElementById(gid);
+    if (!g) return;
+    const rects = g.querySelectorAll('.box');
+    rects.forEach(r => r.classList.add('active'));
+  });
+
+  // Mark passed groups as 'done' (lighter shade)
+  for (let prevIdx = 0; prevIdx < stepIdx; prevIdx++) {
+    const prev = STEPS[prevIdx];
+    prev.active.forEach(gid => {
+      if (step.active.includes(gid)) return;
+      const g = document.getElementById(gid);
+      if (!g) return;
+      const rects = g.querySelectorAll('.box');
+      rects.forEach(r => {
+        if (!r.classList.contains('active')) r.classList.add('done');
+      });
+    });
+  }
+
+  // Activate arrows
+  step.arrows.forEach(aid => {
+    const a = document.getElementById(aid);
+    if (a) a.classList.add('active');
+  });
+
+  // Highlight frames
+  step.framesActive.forEach(i => {
+    const frame = document.querySelector(`rect.frame[data-frame-index="${i}"]`);
+    if (frame) frame.classList.add('active');
+    if (step.framesFirst && i === 0) {
+      if (frame) frame.classList.add('first');
+    }
+  });
+
+  // Cross-attention block hint
+  const xattn = document.getElementById('box-cross-attn');
+  if (step.crossAttn === 'text-only') {
+    xattn.setAttribute('fill', 'var(--teal-pale)');
+    xattn.setAttribute('stroke', 'var(--teal)');
+  } else if (step.crossAttn === 'both') {
+    xattn.setAttribute('fill', '#ECFDF5');
+    xattn.setAttribute('stroke', 'var(--green)');
+    xattn.setAttribute('stroke-width', '2.5');
+  } else {
+    xattn.setAttribute('fill', 'white');
+    xattn.setAttribute('stroke', 'var(--blue)');
+    xattn.setAttribute('stroke-width', '1.5');
+  }
+
+  // Lambda gate
+  const gate = document.getElementById('g-lambda-gate');
+  gate.style.opacity = step.showLambda ? 1 : 0.2;
+
+  // Comparison panel
+  document.getElementById('g-comparison').style.opacity = step.showComparison ? 1 : 0;
+
+  // Description
+  document.getElementById('step-num').textContent =
+    `STEP ${stepIdx + 1} / ${STEPS.length}`;
+  document.getElementById('step-title').textContent = step.title;
+  document.getElementById('step-body').textContent = step.body;
+  document.getElementById('step-meta').textContent = step.meta;
+
+  // Progress bar
+  const pct = ((stepIdx + 1) / STEPS.length) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('step-counter').textContent = `${stepIdx + 1} / ${STEPS.length}`;
+}
+
+// ============================================================
+// Animation control — autoplay + infinite loop
+// ============================================================
+let currentStep = -1;          // will become 0 on first tick
+let playInterval = null;
+const STEP_INTERVAL_MS = 3200;    // time per step
+const LOOP_PAUSE_MS = 1500;       // extra pause on the final result before looping
+
+function step() {
+  // Smoothly fade the description out, swap content, fade in
+  const desc = document.getElementById('description-box');
+  desc.classList.add('fade');
+  setTimeout(() => {
+    currentStep = (currentStep + 1) % STEPS.length;
+    renderStep(currentStep);
+    desc.classList.remove('fade');
+  }, 250);
+
+  // If we just rendered the last step, pause briefly before restarting
+  if (currentStep === STEPS.length - 1 && playInterval) {
+    clearInterval(playInterval);
+    playInterval = setTimeout(() => {
+      playInterval = setInterval(step, STEP_INTERVAL_MS);
+      step();  // immediate first tick of the new cycle
+    }, LOOP_PAUSE_MS + STEP_INTERVAL_MS);
+  }
+}
+
+function startAutoPlay() {
+  if (playInterval) return;
+  currentStep = -1;
+  step();  // immediate first render
+  playInterval = setInterval(step, STEP_INTERVAL_MS);
+  setPlayButton(true);
+}
+
+function pause() {
+  if (playInterval) {
+    clearInterval(playInterval);
+    clearTimeout(playInterval);
+    playInterval = null;
+  }
+  setPlayButton(false);
+}
+
+function togglePlay() {
+  if (playInterval) pause();
+  else startAutoPlay();
+}
+
+function setPlayButton(isPlaying) {
+  document.getElementById('btn-play').textContent =
+    isPlaying ? '❚❚ Pause' : '▶ Resume';
+}
+
+document.getElementById('btn-play').addEventListener('click', togglePlay);
+document.getElementById('btn-step').addEventListener('click', () => {
+  pause();
+  // Step forward immediately
+  currentStep = (currentStep + 1) % STEPS.length;
+  renderStep(currentStep);
+});
+document.getElementById('btn-reset').addEventListener('click', () => {
+  pause();
+  currentStep = 0;
+  renderStep(currentStep);
+});
+
+// Optional keyboard shortcuts (still work, but not required)
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+  if (e.code === 'ArrowRight') {
+    pause();
+    currentStep = (currentStep + 1) % STEPS.length;
+    renderStep(currentStep);
+  }
+  if (e.code === 'ArrowLeft') {
+    pause();
+    currentStep = (currentStep - 1 + STEPS.length) % STEPS.length;
+    renderStep(currentStep);
+  }
+});
+
+// Lambda slider
+const lambdaSlider = document.getElementById('lambda');
+const lambdaValue = document.getElementById('lambda-value');
+function updateLambda() {
+  const lam = lambdaSlider.value / 100;
+  lambdaValue.textContent = lam.toFixed(2);
+  // Update the gate visual: opacity + colour
+  const gate = document.getElementById('gate-circle');
+  const gateText = document.getElementById('gate-text');
+  gate.setAttribute('stroke-width', 1 + lam * 4);
+  gateText.textContent = lam.toFixed(2);
+  // Update the image-path arrow stroke width to reflect strength
+  const imgArrow = document.getElementById('arr-5');
+  imgArrow.style.strokeWidth = (1 + lam * 4);
+  // If lambda = 0, the image path is "silent"
+  if (lam < 0.02) {
+    imgArrow.style.opacity = 0.2;
+    gate.setAttribute('stroke', 'var(--muted)');
+    gateText.style.fill = 'var(--muted)';
+  } else {
+    imgArrow.style.opacity = 1;
+    gate.setAttribute('stroke', 'var(--green)');
+    gateText.style.fill = 'var(--green)';
+  }
+}
+lambdaSlider.addEventListener('input', updateLambda);
+updateLambda();
+
+// ============================================================
+// Boot — autoplay on load
+// ============================================================
+renderStep(0);                                  // show the first step immediately
+window.addEventListener('load', () => {
+  setTimeout(startAutoPlay, 600);              // small delay before the loop kicks in
+});
+
+</script>
+</body>
+</html>

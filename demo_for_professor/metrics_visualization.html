@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>The 9 Metrics — Animated</title>
+<style>
+:root {
+  --navy:#1B2A4A; --navy2:#1F3864; --blue:#2E5C99; --teal:#0EA5E9;
+  --teal-pale:#E0F2FE; --green:#16A34A; --green-pale:#DCFCE7;
+  --red:#DC2626; --red-pale:#FEE2E2; --amber:#D97706; --amber-pale:#FEF3C7;
+  --purple:#8B5CF6; --purple-pale:#EDE9FE;
+  --ink:#1E293B; --body:#334155; --muted:#64748B; --subtle:#94A3B8;
+  --line:#E2E8F0; --panel:#F8FAFC;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+       background:var(--panel); color:var(--body); line-height:1.5; }
+header.top {
+  background:var(--navy); color:white; padding:18px 32px; position:sticky; top:0; z-index:50;
+}
+header.top h1 { font-size:20px; font-weight:800; }
+header.top p { font-size:12.5px; color:rgba(255,255,255,0.7); margin-top:2px; }
+
+nav.metric-nav {
+  background:white; border-bottom:1px solid var(--line); padding:8px 32px;
+  position:sticky; top:60px; z-index:49; overflow-x:auto; white-space:nowrap;
+}
+nav.metric-nav a {
+  display:inline-block; font-size:11.5px; font-weight:700; color:var(--muted);
+  padding:6px 11px; border-radius:6px; text-decoration:none; margin-right:4px;
+  transition:background .15s, color .15s;
+}
+nav.metric-nav a:hover { background:var(--panel); color:var(--navy); }
+
+main { max-width:1280px; margin:0 auto; padding:24px 32px 60px; }
+
+section.metric {
+  background:white; border:1px solid var(--line); border-radius:12px;
+  padding:28px 32px; margin-bottom:22px; scroll-margin-top:120px;
+}
+.eyebrow {
+  font-size:11px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase;
+  color:var(--teal); margin-bottom:6px;
+}
+.eyebrow .num {
+  display:inline-block; background:var(--navy); color:white; padding:2px 8px;
+  border-radius:999px; margin-right:8px; font-size:10px;
+}
+h2.metric-title { font-size:24px; font-weight:800; color:var(--navy); margin-bottom:4px; }
+.tagline { font-size:14px; color:var(--muted); margin-bottom:20px; }
+
+.body-grid {
+  display:grid; grid-template-columns:1.4fr 1fr; gap:28px; align-items:start;
+}
+.diagram-box {
+  background:var(--panel); border:1px solid var(--line); border-radius:10px;
+  padding:18px; min-height:240px; position:relative; overflow:hidden;
+}
+.diagram-box svg { width:100%; height:240px; display:block; }
+.explain h3 { font-size:13px; font-weight:800; color:var(--navy); margin:0 0 4px;
+              text-transform:uppercase; letter-spacing:0.6px; }
+.explain p { font-size:13px; color:var(--body); margin-bottom:12px; }
+
+.range-bar {
+  margin-top:14px; padding:14px 16px; background:var(--panel); border-radius:8px;
+  border:1px solid var(--line);
+}
+.range-bar h4 {
+  font-size:11px; font-weight:800; color:var(--muted); letter-spacing:0.6px;
+  text-transform:uppercase; margin-bottom:8px;
+}
+.range-track {
+  position:relative; height:12px; background:linear-gradient(90deg, var(--red-pale), var(--amber-pale), var(--green-pale));
+  border-radius:6px; margin:8px 0;
+}
+.range-mark {
+  position:absolute; top:-4px; width:2px; height:20px; background:var(--navy);
+}
+.range-labels { display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted); }
+
+.catches-misses { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
+.catches, .misses {
+  padding:10px 12px; border-radius:6px; font-size:12px;
+}
+.catches { background:var(--green-pale); border-left:3px solid var(--green); color:#065F46; }
+.misses  { background:var(--red-pale);   border-left:3px solid var(--red);   color:#7F1D1D; }
+.catches strong, .misses strong { display:block; font-size:10.5px; letter-spacing:0.6px;
+                                   text-transform:uppercase; margin-bottom:3px; }
+
+/* SVG primitives -------------------------------------------------- */
+.frame-rect { fill:#CBD5E1; stroke:#94A3B8; stroke-width:0.5; }
+.frame-rect.first { fill:#DCFCE7; stroke:var(--green); stroke-width:1.5; }
+.frame-rect.active { fill:var(--teal-pale); stroke:var(--teal); stroke-width:1.5; }
+.frame-label { font-size:8px; fill:var(--muted); text-anchor:middle; font-family:monospace; }
+.flow-arrow {
+  stroke:var(--teal); stroke-width:2; fill:none; marker-end:url(#arr);
+  stroke-dasharray:4 3; animation:flow 1s linear infinite;
+}
+@keyframes flow { to { stroke-dashoffset:-14; } }
+.score-num { font-family:monospace; font-weight:700; font-size:18px; fill:var(--navy); }
+.label-text { font-size:11px; fill:var(--ink); font-weight:600; text-anchor:middle; }
+.small-label { font-size:9.5px; fill:var(--muted); text-anchor:middle; }
+.path-good { stroke:var(--green); stroke-width:2; fill:none; }
+.path-bad  { stroke:var(--red);   stroke-width:2; fill:none; }
+
+@media (max-width: 900px) { .body-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>The 9 Metrics — Animated</h1>
+  <p>How each automatic measurement in the evaluation pipeline works, what it catches and what it misses.</p>
+</header>
+
+<nav class="metric-nav">
+  <a href="#ssim-consec">1. SSIM consec</a>
+  <a href="#ssim-anchor">2. SSIM anchor</a>
+  <a href="#lpips-consec">3. LPIPS consec</a>
+  <a href="#lpips-anchor">4. LPIPS anchor</a>
+  <a href="#clip-prompt">5. CLIP-prompt</a>
+  <a href="#clip-f2f">6. CLIP frame-to-frame</a>
+  <a href="#clip-anchor">7. CLIP anchor</a>
+  <a href="#flow">8. Optical flow</a>
+  <a href="#arcface">9. ArcFace identity</a>
+</nav>
+
+<main>
+
+<!-- =========================================================
+     SVG DEFS (shared arrowhead) — put at the start of the page
+========================================================= -->
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3"
+            orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L7,3 z" fill="var(--teal)"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3"
+            orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L7,3 z" fill="var(--green)"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3"
+            orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L7,3 z" fill="var(--red)"/>
+    </marker>
+  </defs>
+</svg>
+
+<!-- ==========================================================
+     1. SSIM CONSECUTIVE
+========================================================== -->
+<section class="metric" id="ssim-consec">
+  <div class="eyebrow"><span class="num">01 / 09</span>PIXEL · STRUCTURAL</div>
+  <h2 class="metric-title">SSIM consecutive</h2>
+  <p class="tagline">Are neighbouring frames structurally similar at the pixel level?</p>
+  <div class="body-grid">
+    <div class="diagram-box">
+      <svg viewBox="0 0 540 240" preserveAspectRatio="xMidYMid meet">
+        <!-- Two frames side by side -->
+        <g>
+          <rect x="40" y="40" width="120" height="120" class="frame-rect" />
+          <text x="100" y="180" class="label-text">frame t</text>
+          <!-- Random content pattern -->
+          <circle cx="80" cy="80" r="14" fill="#94A3B8"/>
+          <rect x="105" y="70" width="35" height="20" fill="#CBD5E1"/>
+          <line x1="50" y1="130" x2="150" y2="130" stroke="#94A3B8" stroke-width="2"/>
+        </g>
+        <g>
+          <rect x="380" y="40" width="120" height="120" class="frame-rect" />
+          <text x="440" y="180" class="label-text">frame t+1</text>
+          <!-- Slightly different content -->
+          <circle cx="422" cy="83" r="14" fill="#94A3B8"/>
+          <rect x="447" y="73" width="35" height="20" fill="#CBD5E1"/>
+          <line x1="390" y1="132" x2="490" y2="132" stroke="#94A3B8" stroke-width="2"/>
+        </g>
+        <!-- Sliding window — animated across both frames -->
+        <g class="ssim-window">
+          <rect width="22" height="22" fill="none" stroke="var(--teal)" stroke-width="2" rx="2">
+            <animate attributeName="x" values="42; 138; 42" dur="3.5s" repeatCount="indefinite"/>
+            <animate attributeName="y" values="42; 138; 42" dur="3.5s" repeatCount="indefinite"/>
+          </rect>
+          <rect width="22" height="22" fill="none" stroke="var(--teal)" stroke-width="2" rx="2">
+            <animate attributeName="x" values="382; 478; 382" dur="3.5s" repeatCount="indefinite"/>
+            <animate attributeName="y" values="42; 138; 42" dur="3.5s" repeatCount="indefinite"/>
+          </rect>
+        </g>
+        <!-- Comparison arrow + score -->
+        <path d="M 165 100 L 375 100" class="flow-arrow"/>
+        <text x="270" y="92" class="small-label">SSIM(t, t+1)</text>
+        <text x="270" y="220" class="score-num" text-anchor="middle">0.85 → 0.97</text>
+      </svg>
+    </div>
+    <div class="explain">
+      <h3>What it does</h3>
+      <p>A small window (11×11 pixels) slides over both frames at the same position. For each pair of windows it compares brightness, contrast, and local pattern. The final score is the average over all positions.</p>
+      <h3>Why we use it</h3>
+      <p>It's fast, well-understood, and catches sudden pixel-level jumps — a face that reorients, a limb that flips, sudden flicker.</p>
+      <div class="range-bar">
+        <h4>Observed range across the 39-prompt battery</h4>
+        <div class="range-track">
+          <div class="range-mark" style="left:11%;"></div>
+          <div class="range-mark" style="left:80%; background:var(--green);"></div>
+        </div>
+        <div class="range-labels"><span>0.35 (worst)</span><span>0 → 1 (higher = better)</span><span>0.97 (best)</span></div>
+      </div>
+      <div class="catches-misses">
+        <div class="catches"><strong>Catches</strong>Sudden pixel-level changes between adjacent frames.</div>
+        <div class="misses"><strong>Misses</strong>Global camera motion (over-penalised) and tiny localised failures (smoothed over).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     2. SSIM ANCHOR-TO-FIRST
+========================================================== -->
+<section class="metric" id="ssim-anchor">
+  <div class="eyebrow"><span class="num">02 / 09</span>PIXEL · LONG-TERM DRIFT</div>
+  <h2 class="metric-title">SSIM anchor-to-first</h2>
+  <p class="tagline">Does the video drift away from its opening frame as time passes?</p>
+  <div class="body-grid">
+    <div class="diagram-box">
+      <svg viewBox="0 0 540 240" preserveAspectRatio="xMidYMid meet">
+        <!-- Frame 0 anchor on the left -->
+        <g>
+          <rect x="20" y="60" width="80" height="80" class="frame-rect first" />
+          <text x="60" y="155" class="label-text" style="fill:var(--green);">frame 0</text>
+          <text x="60" y="172" class="small-label">anchor</text>
+        </g>
+        <!-- 15 small frames showing accumulating drift -->
+        <g id="anchor-strip">
+          <!-- generated by JS for animation -->
+        </g>
+        <!-- Animated comparison line: anchor → frame k -->
+        <g>
+          <line id="anchor-line" x1="100" y1="100" x2="160" y2="100"
+                stroke="var(--teal)" stroke-width="2"
+                stroke-dasharray="4 3"
+                marker-end="url(#arr)">
+            <animate attributeName="x2"
+                     values="160; 195; 230; 265; 300; 335; 370; 405; 440; 475; 510; 160"
+                     dur="6s" repeatCount="indefinite"/>
+          </line>
+        </g>
+        <!-- Score display -->
+        <text x="270" y="220" class="score-num" text-anchor="middle">mean SSIM 0.70</text>
+      </svg>
+    </div>
+    <div class="explain">
+      <h3>What it does</h3>
+      <p>Compare every later frame (1 through 15) back to frame 0. Average the 15 scores. If the video stays visually close to its opening, the score is high. If it drifts, the score drops.</p>
+      <h3>Why we use it</h3>
+      <p>Many failures (identity drift, slow morphing) accumulate frame by frame. A video can have great frame-to-frame SSIM but still have drifted far from its starting point. This metric catches that.</p>
+      <div class="range-bar">
+        <h4>Observed range across the 39-prompt battery</h4>
+        <div class="range-track">
+          <div class="range-mark" style="left:18%;"></div>
+          <div class="range-mark" style="left:95%; background:var(--green);"></div>
+        </div>
+        <div class="range-labels"><span>0.18 (mountain pan)</span><span>higher = less drift</span><span>0.94</span></div>
+      </div>
+      <div class="catches-misses">
+        <div class="catches"><strong>Catches</strong>Gradual long-term identity and structural drift.</div>
+        <div class="misses"><strong>Misses</strong>Global camera motion — penalised even when content is fine.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     3. LPIPS CONSECUTIVE
+========================================================== -->
+<section class="metric" id="lpips-consec">
+  <div class="eyebrow"><span class="num">03 / 09</span>PERCEPTUAL · CONSECUTIVE</div>
+  <h2 class="metric-title">LPIPS consecutive</h2>
+  <p class="tagline">How perceptually different are neighbouring frames, in a learned feature space?</p>
+  <div class="body-grid">
+    <div class="diagram-box">
+      <svg viewBox="0 0 540 240" preserveAspectRatio="xMidYMid meet">
+        <!-- Two input frames -->
+        <rect x="20" y="40" width="80" height="80" class="frame-rect" />
+        <text x="60" y="135" class="label-text">frame t</text>
+        <rect x="20" y="150" width="80" height="80" class="frame-rect" />
+        <text x="60" y="195" class="label-text" y="225">frame t+1</text>
+
+        <!-- VGG layers stack (animated activation) -->
+        <g>
+          <rect x="160" y="50" width="220" height="140" rx="6"
+                fill="white" stroke="var(--blue)" stroke-width="1.5"/>
+          <text x="270" y="68" class="label-text">VGG-16 (frozen)</text>
+          <!-- Layer blocks lighting up sequentially -->
+          <rect x="180" y="90" width="32" height="80" rx="3" fill="#CBD5E1">
+            <animate attributeName="fill"
+                     values="#CBD5E1; var(--teal); #CBD5E1; #CBD5E1; #CBD5E1; #CBD5E1"
+                     dur="3s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="222" y="90" width="32" height="80" rx="3" fill="#CBD5E1">
+            <animate attributeName="fill"
+                     values="#CBD5E1; #CBD5E1; var(--teal); #CBD5E1; #CBD5E1; #CBD5E1"
+                     dur="3s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="264" y="90" width="32" height="80" rx="3" fill="#CBD5E1">
+            <animate attributeName="fill"
+                     values="#CBD5E1; #CBD5E1; #CBD5E1; var(--teal); #CBD5E1; #CBD5E1"
+                     dur="3s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="306" y="90" width="32" height="80" rx="3" fill="#CBD5E1">
+            <animate attributeName="fill"
+                     values="#CBD5E1; #CBD5E1; #CBD5E1; #CBD5E1; var(--teal); #CBD5E1"
+                     dur="3s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="348" y="90" width="20" height="80" rx="3" fill="#CBD5E1">
+            <animate attributeName="fill"
+                     values="#CBD5E1; #CBD5E1; #CBD5E1; #CBD5E1; #CBD5E1; var(--teal)"
+                     dur="3s" repeatCount="indefinite"/>
+          </rect>
+          <text x="270" y="206" class="small-label">deeper → richer features</text>
+        </g>
+        <!-- Input arrows -->
+        <line x1="100" y1="80" x2="160" y2="100" class="flow-arrow"/>
+        <line x1="100" y1="190" x2="160" y2="160" class="flow-arrow"/>
+
+        <!-- Distance output -->
+        <rect x="420" y="80" width="100" height="70" rx="6"
+              fill="white" stroke="var(--green)" stroke-width="1.5"/>
+        <text x="470" y="105" class="label-text">distance</text>
+        <text x="470" y="135" class="score-num" text-anchor="middle">0.04 → 0.29</text>
+        <line x1="380" y1="115" x2="420" y2="115" class="flow-arrow"/>
+        <text x="470" y="170" class="small-label">lower = more similar</text>
+      </svg>
+    </div>
+    <div class="explain">
+      <h3>What it does</h3>
+      <p>Feed both frames through VGG-16 (a pretrained image classifier). At each layer, compare the two activation maps. The weighted sum of distances is the LPIPS score.</p>
+      <h3>Why we use it</h3>
+      <p>VGG features are aligned with human perception. Two pixel-different images that look the same to a human will score close. Two pixel-similar images that look different will score far. SSIM doesn't have this property.</p>
+      <div class="range-bar">
+        <h4>Observed range</h4>
+        <div class="range-track">
+          <div class="range-mark" style="left:14%; background:var(--green);"></div>
+          <div class="range-mark" style="left:95%;"></div>
+        </div>
+        <div class="range-labels"><span>0.04 (best)</span><span>lower = more similar</span><span>0.29 (worst)</span></div>
+      </div>
+      <div class="catches-misses">
+        <div class="catches"><strong>Catches</strong>Texture flicker and perceptual changes that aren't pixel-exact.</div>
+        <div class="misses"><strong>Misses</strong>Spatially small failures (third hand) that average over the whole frame.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     4. LPIPS ANCHOR-TO-FIRST
+========================================================== -->
+<section class="metric" id="lpips-anchor">
+  <div class="eyebrow"><span class="num">04 / 09</span>PERCEPTUAL · LONG-TERM DRIFT</div>
+  <h2 class="metric-title">LPIPS anchor-to-first</h2>
+  <p class="tagline">Has the perceived quality drifted from frame 0 over the clip?</p>
+  <div class="body-grid">
+    <div class="diagram-box">
+      <svg viewBox="0 0 540 240" preserveAspectRatio="xMidYMid meet">
+        <!-- Anchor (frame 0) -->
+        <rect x="20" y="60" width="80" height="80" class="frame-rect first" />
+        <text x="60" y="155" class="label-text" style="fill:var(--green);">frame 0</text>
+        <!-- Animated "current frame" moving along x -->
+        <rect x="120" y="60" width="80" height="80" class="frame-rect">
+          <animate attributeName="x" values="120; 400; 120" dur="5s" repeatCount="indefinite"/>
+        </rect>
+        <text x="60" y="172" class="small-label">anchor</text>
+        <!-- The growing distance bar -->
+        <g>
+          <rect x="20" y="190" width="500" height="14" fill="white" stroke="var(--line)" rx="3"/>
+          <rect x="20" y="190" height="14" fill="url(#grad-lpips)" rx="3">
+            <animate attributeName="width"
+                     values="20; 480; 20" dur="5s" repeatCount="indefinite"/>
+          </rect>
+          <defs>
+            <linearGradient id="grad-lpips" x1="0" x2="1">
+              <stop offset="0" stop-color="var(--green)"/>
+              <stop offset="1" stop-color="var(--red)"/>
+            </linearGradient>
+          </defs>
+          <text x="20" y="225" class="small-label" style="text-anchor:start;">small drift</text>
+          <text x="520" y="225" class="small-label" style="text-anchor:end;">large drift (frame 15)</text>
+        </g>
+        <!-- Score display -->
+        <text x="450" y="100" class="score-num" text-anchor="middle">mean 0.23</text>
+        <text x="450" y="118" class="small-label">lower = better</text>
+      </svg>
+    </div>
+    <div class="explain">
+      <h3>What it does</h3>
+      <p>For each frame k from 1 to 15, compute LPIPS against frame 0. Average the 15 distances. The number is the average perceptual drift from the opening frame.</p>
+      <h3>Why we use it</h3>
+      <p>This is the metric where the carry-over intervention shows its largest improvement: −36% relative at λ=0.7. Anchor-LPIPS is the cleanest signal that the carry-over is doing what we want — preserving the appearance of the opening frame.</p>
+      <div class="range-bar">
+        <h4>Observed range</h4>
+        <div class="range-track">
+          <div class="range-mark" style="left:10%; background:var(--green);"></div>
+          <div class="range-mark" style="left:95%;"></div>
+        </div>
+        <div class="range-labels"><span>0.05 (best)</span><span>lower = less drift</span><span>0.47 (worst)</span></div>
+      </div>
+      <div class="catches-misses">
+        <div class="catches"><strong>Catches</strong>Long-term perceptual drift; primary endpoint for Sem-2.</div>
+        <div class="misses"><strong>Misses</strong>Anatomical micro-failures (fingers etc.) — too small for averaged perception.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     5. CLIP PROMPT SIMILARITY
+========================================================== -->
+<section class="metric" id="clip-prompt">
+  <div class="eyebrow"><span class="num">05 / 09</span>SEMANTIC · TEXT MATCH</div>
+  <h2 class="metric-title">CLIP prompt similarity</h2>
+  <p class="tagline">Does each frame still match what the prompt asked for?</p>
+  <div class="body-grid">
+    <div class="diagram-box">
+      <svg viewBox="0 0 540 240" preserveAspectRatio="xMidYMid meet">
+        <!-- Text prompt + text encoder -->
+        <rect x="20" y="30" width="160" height="46" rx="6" fill="white" stroke="var(--line)"/>
+        <text x="100" y="48" class="label-text">"A horse galloping..."</text>
+        <text x="100" y="65" class="small-label">text prompt</text>
+        <rect x="200" y="30" width="120" height="46" rx="6" fill="var(--teal-pale)"
+              stroke="var(--teal)" stroke-width="1.5"/>
+        <text x="260" y="55" class="label-text">CLIP text enc.</text>
+        <line x1="180" y1="53" x2="200" y2="53" class="flow-arrow"/>
+
+        <!-- Frame + image encoder -->
+        <rect x="20" y="160" width="60" height="60" class="frame-rect"/>
+        <text x="50" y="234" class="small-label">frame k</text>
+        <rect x="200" y="160" width="120" height="46" rx="6" fill="var(--teal-pale)"
+              stroke="var(--teal)" stroke-width="1.5"/>
+        <text x="260" y="186" class="label-text">CLIP image enc.</text>
+        <line x1="80" y1="190" x2="200" y2="183" class="flow-arrow"/>
+
+        <!-- Shared embedding space -->
+        <g>
+          <circle cx="450" cy="120" r="58" fill="white" stroke="var(--blue)" stroke-width="1.5"
+                  stroke-dasharray="3 3"/>
+          <text x="450" y="60" class="small-label">shared meaning space</text>
+          <!-- Text vector -->
+          <line x1="450" y1="120" x2="490" y2="86" stroke="var(--teal)" stroke-width="3"
+                marker-end="url(#arr)"/>
+          <text x="500" y="80" class="small-label" style="fill:var(--teal);">text</text>
+          <!-- Image vector -->
+          <line x1="450" y1="120" x2="488" y2="100" stroke="var(--green)" stroke-width="3"
+                marker-end="url(#arr-green)"/>
+          <text x="500" y="106" class="small-label" style="fill:var(--green);">image</text>
+          <!-- Cosine arc -->
+          <path d="M 484 88 A 35 35 0 0 0 484 100" fill="none" stroke="var(--amber)" stroke-width="1.5"/>
+          <text x="496" y="98" class="small-label" style="fill:var(--amber);">θ</text>
+        </g>
+        <line x1="320" y1="53" x2="395" y2="105" class="flow-arrow"/>
+        <line x1="320" y1="183" x2="395" y2="135" class="flow-arrow"/>
+
+        <text x="280" y="232" class="score-num" text-anchor="middle">cos(θ) ≈ 0.31</text>
+      </svg>
+    </div>
+    <div class="explain">
+      <h3>What it does</h3>
+      <p>CLIP turns text and images into vectors in the same "meaning space". The cosine of the angle between the prompt's vector and each frame's vector tells us how much the frame matches the prompt.</p>
+      <h3>Why we use it</h3>
+      <p>The only metric in the suite that checks whether the model is still doing what the user asked. If a model produces a beautiful but irrelevant clip, this score drops.</p>
+      <div class="range-bar">
+        <h4>Observed range — narrow but meaningful</h4>
+        <div class="range-track">
+          <div class="range-mark" style="left:25%;"></div>
+          <div class="range-mark" style="left:75%; background:var(--green);"></div>
+        </div>
+        <div class="range-labels"><span>0.27</span><span>higher = better text match</span><span>0.37</span></div>
+      </div>
+      <div class="catches-misses">
+        <div class="catches"><strong>Catches</strong>Off-prompt drift; under carry-over, drops by a small 1.4% (the trade-off).</div>
+        <div class="misses"><strong>Misses</strong>Structural failures — only checks meaning, not geometry.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     6. CLIP FRAME-TO-FRAME
+========================================================== -->
+<section class="metric" id="clip-f2f">
+  <div class="eyebrow"><span class="num">06 / 09</span>SEMANTIC · CONSECUTIVE</div>
+  <h2 class="metric-title">CLIP frame-to-frame similarity</h2>
+  <p class="tagline">Do consecutive frames mean the same thing?</p>
+  <div class="body-grid">
+    <div class="diagram-box">
+      <svg viewBox="0 0 540 240" preserveAspectRatio="xMidYMid meet">
+        <!-- Two consecutive frames -->
+        <rect x="20" y="40" width="80" height="80" class="frame-rect"/>
+        <text x="60" y="135" class="label-text">frame t</text>
+        <rect x="20" y="150" width="80" height="80" class="frame-rect"/>
+        <text x="60" y="225" class="label-text">frame t+1</text>
+        <!-- Two image encoders -->
+        <rect x="170" y="50" width="110" height="40" rx="6" fill="var(--teal-pale)"
+              stroke="var(--teal)" stroke-width="1.5"/>
+        <text x="225" y="73" class="label-text">CLIP image enc.</text>
+        <rect x="170" y="160" width="110" height="40" rx="6" fill="var(--teal-pale)"
+              stroke="var(--teal)" stroke-width="1.5"/>
+        <text x="225" y="183" class="label-text">CLIP image enc.</text>
+        <line x1="100" y1="80" x2="170" y2="70" class="flow-arrow"/>
+        <line x1="100" y1="190" x2="170" y2="180" class="flow-arrow"/>
+
+        <!-- Shared semantic space with two near-parallel vectors -->
+        <g>
+          <circle cx="440" cy="130" r="60" fill="white" stroke="var(--blue)" stroke-width="1.5"
+                  stroke-dasharray="3 3"/>
+          <text x="440" y="62" class="small-label">meaning space</text>
+          <line x1="440" y1="130" x2="495" y2="110" stroke="var(--teal)" stroke-width="3"
+                marker-end="url(#arr)"/>
+          <line x1="440" y1="130" x2="496" y2="115" stroke="var(--green)" stroke-width="3"
+                marker-end="url(#arr-green)"/>
+          <!-- Tiny angle between them -->
+          <path d="M 489 113 A 50 50 0 0 0 491 117" fill="none" stroke="var(--amber)" stroke-width="1.5"/>
+          <text x="498" y="120" class="small-label" style="fill:var(--amber);">tiny θ</text>
+        </g>
+        <line x1="280" y1="70" x2="390" y2="115" class="flow-arrow"/>
+        <line x1="280" y1="180" x2="390" y2="135" class="flow-arrow"/>
+
+        <text x="270" y="225" class="score-num" text-anchor="middle">cos(θ) ≈ 0.99</text>
+      </svg>
+    </div>
+    <div class="explain">
+      <h3>What it does</h3>
+      <p>Embed each frame with CLIP, then compute the cosine similarity between every adjacent pair. Average over 15 pairs.</p>
+      <h3>Why we use it</h3>
+      <p>Catches semantic discontinuity — sudden scene changes, identity flips, prompt re-conditioning between frames. The score is naturally narrow (0.98–0.997) because adjacent video frames share most of their content; small drops are still meaningful.</p>
+      <div class="range-bar">
+        <h4>Observed range — narrow but discriminating</h4>
+        <div class="range-track">
+          <div class="range-mark" style="left:40%;"></div>
+          <div class="range-mark" style="left:90%; background:var(--green);"></div>
+        </div>
+        <div class="range-labels"><span>0.98</span><span>higher = smoother</span><span>0.997</span></div>
+      </div>
+      <div class="catches-misses">
+        <div class="catches"><strong>Catches</strong>Sudden semantic jumps between frames.</div>
+        <div class="misses"><strong>Misses</strong>Slow drift (use anchor-CLIP instead) and pixel-level flicker.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     7. CLIP ANCHOR-TO-FIRST
+========================================================== -->
+<section class="metric" id="clip-anchor">
+  <div class="eyebrow"><span class="num">07 / 09</span>SEMANTIC · LONG-TERM DRIFT</div>
+  <h2 class="metric-title">CLIP anchor-to-first similarity</h2>
+  <p class="tagline">Does the meaning of the scene stay close to where it started?</p>
+  <div class="body-grid">
+    <div class="diagram-box">
+      <svg viewBox="0 0 540 240" preserveAspectRatio="xMidYMid meet">
+        <!-- Frame 0 -->
+        <rect x="20" y="40" width="80" height="80" class="frame-rect first"/>
+        <text x="60" y="135" class="label-text" style="fill:var(--green);">frame 0</text>
+        <!-- Animated comparison with frames 1..15 -->
+        <rect x="20" y="150" width="80" height="80" class="frame-rect">
+          <animate attributeName="x" values="20; 380; 20" dur="5s" repeatCount="indefinite"/>
+        </rect>
+        <text x="60" y="225" class="small-label">frame k</text>
+
+        <!-- Encoders -->
+        <rect x="170" y="50" width="100" height="40" rx="6" fill="var(--teal-pale)" stroke="var(--teal)"/>
+        <text x="220" y="73" class="label-text">image enc.</text>
+        <rect x="170" y="160" width="100" height="40" rx="6" fill="var(--teal-pale)" stroke="var(--teal)"/>
+        <text x="220" y="183" class="label-text">image enc.</text>
+        <line x1="100" y1="80" x2="170" y2="70" class="flow-arrow"/>
+        <line x1="100" y1="190" x2="170" y2="180" class="flow-arrow"/>
+
+        <!-- Comparison region with KEY FINDING -->
+        <rect x="320" y="50" width="200" height="150" rx="8"
+              fill="var(--green-pale)" stroke="var(--green)" stroke-width="1.5"/>
+        <text x="420" y="72" class="label-text" style="fill:var(--green);">KEY FINDING</text>
+        <text x="420" y="95" class="small-label" style="font-weight:600;">Mountain pan video:</text>
+        <text x="420" y="115" class="small-label">SSIM-anchor 0.18 (worst)</text>
+        <text x="420" y="132" class="small-label">flow error 28.8 (worst)</text>
+        <text x="420" y="155" class="small-label" style="fill:var(--green);font-weight:700;">CLIP-anchor 0.981 (great!)</text>
+        <text x="420" y="178" class="small-label" style="fill:var(--ink);">→ scene is semantically stable;</text>
+        <text x="420" y="192" class="small-label" style="fill:var(--ink);">pixel metrics over-react to camera motion.</text>
+
+        <line x1="270" y1="70" x2="320" y2="100" class="flow-arrow"/>
+        <line x1="270" y1="180" x2="320" y2="150" class="flow-arrow"/>
+      </svg>
+    </div>
+    <div class="explain">
+      <h3>What it does</h3>
+      <p>Embed every frame, then compare each one's vector to frame 0's. Average the 15 cosine similarities.</p>
+      <h3>Why we use it</h3>
+      <p>This is the metric that resolves the headline Sem-1 finding. When pixel metrics over-react to legitimate camera motion, CLIP-anchor stays high because the scene's meaning hasn't changed — only its framing has. Without this metric, the mountain-pan video looks broken; with it, the truth becomes visible.</p>
+      <div class="range-bar">
+        <h4>Observed range</h4>
+        <div class="range-track">
+          <div class="range-mark" style="left:20%;"></div>
+          <div class="range-mark" style="left:90%; background:var(--green);"></div>
+        </div>
+        <div class="range-labels"><span>0.92</span><span>higher = less semantic drift</span><span>0.99</span></div>
+      </div>
+      <div class="catches-misses">
+        <div class="catches"><strong>Catches</strong>Long-term semantic drift; key witness against pixel-metric over-reaction.</div>
+        <div class="misses"><strong>Misses</strong>Fine-grained anatomical or identity details.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     8. OPTICAL FLOW WARPING ERROR
+========================================================== -->
+<section class="metric" id="flow">
+  <div class="eyebrow"><span class="num">08 / 09</span>MOTION · SMOOTHNESS</div>
+  <h2 class="metric-title">Optical flow warping error</h2>
+  <p class="tagline">If we predict the next frame from motion vectors, how wrong are we?</p>
+  <div class="body-grid">
+    <div class="diagram-box">
+      <svg viewBox="0 0 540 240" preserveAspectRatio="xMidYMid meet">
+        <!-- Frame t -->
+        <rect x="20" y="40" width="100" height="100" class="frame-rect"/>
+        <text x="70" y="155" class="label-text">frame t</text>
+        <!-- Motion arrows on it -->
+        <g>
+          <line x1="40" y1="60" x2="55" y2="68" stroke="var(--teal)" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="65" y1="75" x2="80" y2="83" stroke="var(--teal)" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="40" y1="100" x2="55" y2="108" stroke="var(--teal)" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="80" y1="110" x2="95" y2="118" stroke="var(--teal)" stroke-width="1.5" marker-end="url(#arr)"/>
+        </g>
+
+        <!-- Warp arrow -->
+        <text x="170" y="80" class="small-label">apply flow</text>
+        <line x1="125" y1="95" x2="195" y2="95" class="flow-arrow"/>
+        <text x="170" y="115" class="small-label">→ warp</text>
+
+        <!-- Predicted frame -->
+        <rect x="200" y="40" width="100" height="100" fill="var(--teal-pale)" stroke="var(--teal)" stroke-width="1.5"/>
+        <text x="250" y="155" class="label-text" style="fill:var(--teal);">predicted t+1</text>
+
+        <!-- Compare arrow -->
+        <text x="340" y="80" class="small-label">compare</text>
+        <line x1="305" y1="95" x2="375" y2="95" class="flow-arrow"/>
+
+        <!-- Actual frame t+1 -->
+        <rect x="380" y="40" width="100" height="100" class="frame-rect"/>
+        <text x="430" y="155" class="label-text">actual t+1</text>
+
+        <!-- Error display -->
+        <rect x="160" y="180" width="220" height="42" rx="6" fill="var(--amber-pale)" stroke="var(--amber)" stroke-width="1.5"/>
+        <text x="270" y="200" class="label-text">warping error =</text>
+        <text x="270" y="218" class="small-label">mean absolute pixel difference</text>
+      </svg>
+    </div>
+    <div class="explain">
+      <h3>What it does</h3>
+      <p>Estimate motion vectors between two consecutive frames. Use those vectors to "warp" frame t forward into a prediction of frame t+1. Compare the prediction to the actual frame t+1. The bigger the error, the worse the motion estimation — meaning the video is harder to model as smooth motion.</p>
+      <h3>Why we use it</h3>
+      <p>Catches jerky motion and discontinuous content. We use Farneback for the bulk evaluation, then RAFT (Extension E1) as the higher-quality cross-check. RAFT and Farneback correlate at ρ = 0.98, so the conclusion doesn't depend on the choice.</p>
+      <div class="range-bar">
+        <h4>Observed range</h4>
+        <div class="range-track">
+          <div class="range-mark" style="left:9%; background:var(--green);"></div>
+          <div class="range-mark" style="left:97%;"></div>
+        </div>
+        <div class="range-labels"><span>2.6 (best)</span><span>lower = smoother motion</span><span>28.8 (worst)</span></div>
+      </div>
+      <div class="catches-misses">
+        <div class="catches"><strong>Catches</strong>Jerky or discontinuous motion. Carry-over reduces it by 44–46%.</div>
+        <div class="misses"><strong>Misses</strong>Global camera pans get over-penalised (Farneback worse, RAFT better).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     9. ARCFACE IDENTITY
+========================================================== -->
+<section class="metric" id="arcface">
+  <div class="eyebrow"><span class="num">09 / 09</span>IDENTITY · HUMAN FACES</div>
+  <h2 class="metric-title">ArcFace identity anchor-to-first</h2>
+  <p class="tagline">Does the face stay the same person across all 16 frames?</p>
+  <div class="body-grid">
+    <div class="diagram-box">
+      <svg viewBox="0 0 540 240" preserveAspectRatio="xMidYMid meet">
+        <!-- Frame 0 with detected face -->
+        <rect x="20" y="40" width="110" height="110" class="frame-rect first"/>
+        <text x="75" y="165" class="label-text" style="fill:var(--green);">frame 0</text>
+        <!-- Face bounding box -->
+        <rect x="50" y="60" width="50" height="60" fill="none" stroke="var(--green)" stroke-width="2"
+              stroke-dasharray="3 3"/>
+        <circle cx="62" cy="80" r="3" fill="var(--green)"/>
+        <circle cx="88" cy="80" r="3" fill="var(--green)"/>
+        <path d="M 60 100 Q 75 110 90 100" fill="none" stroke="var(--green)" stroke-width="1.5"/>
+
+        <!-- Frame k with detected face -->
+        <rect x="20" y="170" width="110" height="50" class="frame-rect"/>
+        <text x="75" y="237" class="small-label" y="230">frame k (animated)</text>
+        <rect x="50" y="180" width="50" height="30" fill="none" stroke="var(--blue)" stroke-width="2"
+              stroke-dasharray="3 3"/>
+
+        <!-- Animated face position varies -->
+        <!-- ArcFace encoder -->
+        <rect x="180" y="60" width="140" height="48" rx="6" fill="var(--green-pale)" stroke="var(--green)" stroke-width="1.5"/>
+        <text x="250" y="82" class="label-text">ArcFace</text>
+        <text x="250" y="98" class="small-label">→ 512-dim identity</text>
+        <rect x="180" y="170" width="140" height="48" rx="6" fill="var(--green-pale)" stroke="var(--green)" stroke-width="1.5"/>
+        <text x="250" y="192" class="label-text">ArcFace</text>
+        <text x="250" y="208" class="small-label">→ 512-dim identity</text>
+
+        <line x1="130" y1="90" x2="180" y2="84" class="flow-arrow"/>
+        <line x1="130" y1="195" x2="180" y2="194" class="flow-arrow"/>
+
+        <!-- Comparison: small angle = same person, big angle = different -->
+        <rect x="360" y="80" width="160" height="100" rx="8" fill="white" stroke="var(--line)" stroke-width="1"/>
+        <text x="440" y="100" class="label-text">cosine similarity</text>
+        <text x="440" y="135" class="score-num" text-anchor="middle">0.91 ✓</text>
+        <text x="440" y="156" class="small-label" style="fill:var(--green);">good identity</text>
+        <text x="440" y="170" class="small-label">vs 0.25 on broken cases</text>
+        <line x1="320" y1="84" x2="360" y2="115" class="flow-arrow"/>
+        <line x1="320" y1="194" x2="360" y2="145" class="flow-arrow"/>
+      </svg>
+    </div>
+    <div class="explain">
+      <h3>What it does</h3>
+      <p>For each frame with a detectable face, crop the face and pass it through ArcFace — a face-identity network. Compute the cosine similarity between every frame's face embedding and frame 0's. Average the result.</p>
+      <h3>Why we use it</h3>
+      <p>The only metric that catches face-specific identity drift. Crucially, the detection rate itself is a quality signal: 3 of 13 human videos had a detection rate of 0 — all 3 corresponded to outputs human inspectors independently flagged as failures.</p>
+      <div class="range-bar">
+        <h4>Observed range (human prompts only, faces detected)</h4>
+        <div class="range-track">
+          <div class="range-mark" style="left:25%;"></div>
+          <div class="range-mark" style="left:91%; background:var(--green);"></div>
+        </div>
+        <div class="range-labels"><span>0.25 (basketball)</span><span>higher = same identity</span><span>0.91 (best)</span></div>
+      </div>
+      <div class="catches-misses">
+        <div class="catches"><strong>Catches</strong>Face-identity drift; the basketball "third-hand" case; carry-over improves it +17 to +24%.</div>
+        <div class="misses"><strong>Misses</strong>Non-face failures; under-motion (face frozen); zoom inflates the score.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+// Build the small frame strip for the SSIM anchor section
+(function buildAnchorStrip() {
+  const ns = "http://www.w3.org/2000/svg";
+  const strip = document.getElementById('anchor-strip');
+  if (!strip) return;
+  // 12 small frames showing accumulating drift (color gradient green → red)
+  for (let i = 0; i < 12; i++) {
+    const t = i / 11;
+    const r = Math.round(34 + (220-34) * t);
+    const g = Math.round(197 - (197-50) * t);
+    const b = Math.round(94 - (94-50) * t);
+    const x = 130 + i * 32;
+    const rect = document.createElementNS(ns, 'rect');
+    rect.setAttribute('x', x);
+    rect.setAttribute('y', 75);
+    rect.setAttribute('width', 28);
+    rect.setAttribute('height', 50);
+    rect.setAttribute('rx', 2);
+    rect.setAttribute('fill', `rgb(${r},${g},${b})`);
+    rect.setAttribute('opacity', '0.55');
+    rect.setAttribute('stroke', '#64748B');
+    rect.setAttribute('stroke-width', '0.5');
+    strip.appendChild(rect);
+    const label = document.createElementNS(ns, 'text');
+    label.setAttribute('x', x + 14);
+    label.setAttribute('y', 140);
+    label.setAttribute('class', 'frame-label');
+    label.textContent = i + 1;
+    strip.appendChild(label);
+  }
+})();
+
+// Smooth-scroll the navigation
+document.querySelectorAll('nav.metric-nav a').forEach(a => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>

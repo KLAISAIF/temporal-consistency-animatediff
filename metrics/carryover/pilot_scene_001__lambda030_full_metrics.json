@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/pilot_scene_001__lambda030.mp4",
+  "prompt_id": "pilot_scene_001",
+  "prompt": "A candle flame in a dark room, gentle flicker",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9837784013845557,
+    "std": 0.0025082306515910465,
+    "min": 0.9789787411571697,
+    "max": 0.9878512460925308
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.9819760633267804,
+    "std": 0.0023000914048395935,
+    "min": 0.9794722605934828,
+    "max": 0.9858618515742888
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 1.6017772912979127,
+    "std": 0.4273523296399555,
+    "min": 1.1095033884048462,
+    "max": 2.4747962951660156
+  },
+  "lpips_consecutive": {
+    "mean": 0.11948307355244954,
+    "std": 0.015156169562143523,
+    "min": 0.09621739387512207,
+    "max": 0.14319387078285217
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.13188959111769993,
+    "std": 0.018369495742350507,
+    "min": 0.09697095304727554,
+    "max": 0.15317969024181366
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.3027009442448616,
+    "std": 0.0007250147324634072,
+    "min": 0.3013705015182495,
+    "max": 0.3038889169692993
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9964269995689392,
+    "std": 0.004415444014554898,
+    "min": 0.9812104105949402,
+    "max": 0.9991157650947571
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.983075487613678,
+    "std": 0.0066083408287193135,
+    "min": 0.9702946543693542,
+    "max": 0.9935101866722107
+  }
+}

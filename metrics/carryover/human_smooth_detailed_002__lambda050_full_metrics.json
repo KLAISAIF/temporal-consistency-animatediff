@@ -1,0 +1,67 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/human_smooth_detailed_002__lambda050.mp4",
+  "prompt_id": "human_smooth_detailed_002",
+  "prompt": "A musician holding a violin on stage while the camera slowly zooms in, warm concert lighting",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9538752963878951,
+    "std": 0.00883876659144049,
+    "min": 0.93683373030192,
+    "max": 0.9651245214902211
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.8735352621695595,
+    "std": 0.03406470435052663,
+    "min": 0.8331209537446319,
+    "max": 0.9538011535116349
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 4.334937445322672,
+    "std": 0.784833277996595,
+    "min": 3.39251708984375,
+    "max": 5.706262111663818
+  },
+  "lpips_consecutive": {
+    "mean": 0.0659125030040741,
+    "std": 0.011917687564545245,
+    "min": 0.04859836772084236,
+    "max": 0.08323272317647934
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.11178958068291346,
+    "std": 0.023309141533495753,
+    "min": 0.07197029888629913,
+    "max": 0.14310818910598755
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.3012846950441599,
+    "std": 0.002544757819467142,
+    "min": 0.2954804301261902,
+    "max": 0.3064732551574707
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9973958849906921,
+    "std": 0.0008002968710632081,
+    "min": 0.9952596426010132,
+    "max": 0.9989213943481445
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9913970669110616,
+    "std": 0.003459728317128102,
+    "min": 0.9873415231704712,
+    "max": 0.9973101615905762
+  },
+  "arcface_identity_anchor_to_first": {
+    "mean": 0.6913757960001627,
+    "std": 0.12475475778594816,
+    "min": 0.5270920395851135,
+    "max": 0.8903196454048157
+  },
+  "arcface_detected_frames": 16
+}

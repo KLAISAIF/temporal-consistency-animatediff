@@ -1,0 +1,5 @@
+lambda,n_prompts,lpips_anchor_delta_mean,arcface_identity_delta_mean,flow_error_delta_mean,n_arcface
+0.2,39,-0.0295,0.0417,-2.082,10
+0.3,39,-0.0465,0.0638,-2.956,10
+0.5,39,-0.0651,0.0961,-3.758,10
+0.7,39,-0.0843,0.1363,-4.48,10

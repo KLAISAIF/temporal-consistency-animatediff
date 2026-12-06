@@ -1,0 +1,1297 @@
+<title>Temporal Metric Bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+:root{
+  --paper:#e8ecee;
+  --surface:#ffffff;
+  --surface-2:#f3f6f7;
+  --ink:#141f27;
+  --muted:#5a6a73;
+  --line:#ccd6da;
+  --line-strong:#adbcc2;
+  --accent:#0c7382;
+  --accent-soft:#d6ebee;
+  --good:#2a7550;
+  --bad:#a02c2c;
+  --warn:#8d6a0b;
+  --shadow:0 1px 2px rgba(20,31,39,.06),0 8px 24px rgba(20,31,39,.05);
+  --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d1418;
+    --surface:#151e23;
+    --surface-2:#1b262c;
+    --ink:#dde7eb;
+    --muted:#8fa3ac;
+    --line:#27353c;
+    --line-strong:#3b4d56;
+    --accent:#45bccb;
+    --accent-soft:#123039;
+    --good:#5cb98a;
+    --bad:#e07a72;
+    --warn:#d2a83f;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d1418;
+  --surface:#151e23;
+  --surface-2:#1b262c;
+  --ink:#dde7eb;
+  --muted:#8fa3ac;
+  --line:#27353c;
+  --line-strong:#3b4d56;
+  --accent:#45bccb;
+  --accent-soft:#123039;
+  --good:#5cb98a;
+  --bad:#e07a72;
+  --warn:#d2a83f;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.3);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 96px}
+
+/* ---------- top bar ---------- */
+.bar{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar-in{
+  max-width:1080px;margin:0 auto;padding:10px 24px;
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+}
+.bar-mark{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);white-space:nowrap;
+}
+.bar nav{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+.bar nav a{
+  font-family:var(--sans);font-size:12.5px;font-weight:500;
+  color:var(--muted);text-decoration:none;padding:3px 0;
+  border-bottom:1.5px solid transparent;
+}
+.bar nav a:hover,.bar nav a:focus-visible{color:var(--ink);border-bottom-color:var(--accent)}
+
+/* ---------- header ---------- */
+header.top{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 14px;
+}
+h1{
+  font-family:var(--sans);font-weight:700;font-size:clamp(32px,5.2vw,52px);
+  line-height:1.06;letter-spacing:-.022em;margin:0 0 18px;text-wrap:balance;
+}
+.standfirst{
+  font-size:18.5px;line-height:1.62;max-width:63ch;color:var(--ink);margin:0 0 22px;
+}
+.standfirst em{color:var(--muted)}
+.meta-row{
+  display:flex;gap:10px;flex-wrap:wrap;font-family:var(--mono);
+  font-size:11.5px;color:var(--muted);
+}
+.meta-row span{
+  border:1px solid var(--line);padding:4px 9px;background:var(--surface);
+}
+
+/* ---------- sections ---------- */
+section{padding:56px 0 8px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.dim{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--surface);background:var(--accent);
+  padding:4px 8px;white-space:nowrap;
+}
+h2{
+  font-family:var(--sans);font-weight:600;font-size:clamp(22px,3vw,29px);
+  letter-spacing:-.015em;margin:0;text-wrap:balance;
+}
+.lede{font-size:17px;max-width:64ch;color:var(--ink);margin:14px 0 28px}
+p{max-width:64ch}
+h3{
+  font-family:var(--sans);font-weight:600;font-size:15px;letter-spacing:-.005em;
+  margin:0 0 8px;
+}
+
+/* ---------- bench ---------- */
+.bench{
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+}
+@media(max-width:860px){.bench{grid-template-columns:minmax(0,1fr)}}
+.bench-stage{padding:22px;border-right:1px solid var(--line);min-width:0}
+@media(max-width:860px){.bench-stage{border-right:none;border-bottom:1px solid var(--line)}}
+.bench-side{padding:22px;display:flex;flex-direction:column;gap:18px;min-width:0}
+
+.frames{display:flex;gap:14px;flex-wrap:wrap}
+.frame-slot{display:flex;flex-direction:column;gap:6px;min-width:0}
+.frame-slot canvas{
+  display:block;border:1px solid var(--line-strong);background:var(--surface-2);
+  width:190px;height:190px;image-rendering:auto;max-width:100%;
+}
+.frame-cap{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--muted);
+}
+
+.controls{margin-top:20px;display:flex;flex-direction:column;gap:14px}
+.ctrl{display:flex;flex-direction:column;gap:6px}
+.ctrl-top{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  font-family:var(--sans);font-size:13px;font-weight:500;
+}
+.ctrl-val{font-family:var(--mono);font-size:12.5px;color:var(--accent);font-variant-numeric:tabular-nums}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;
+}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--line-strong)}
+input[type=range]::-moz-range-track{height:3px;background:var(--line-strong)}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--surface);margin-top:-6.5px;
+}
+input[type=range]::-moz-range-thumb{
+  width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);
+}
+input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.toggle{display:flex;align-items:center;gap:9px;font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer}
+.toggle input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+
+/* ---------- readouts ---------- */
+.readouts{display:flex;flex-direction:column;gap:0;border:1px solid var(--line)}
+.ro{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;
+  padding:11px 13px;border-bottom:1px solid var(--line);
+}
+.ro:last-child{border-bottom:none}
+.ro-label{font-family:var(--sans);font-size:12.5px;font-weight:500;line-height:1.35}
+.ro-label small{display:block;font-weight:400;color:var(--muted);font-size:11px;line-height:1.4}
+.ro-val{
+  font-family:var(--mono);font-size:19px;font-weight:500;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.ro.is-bad .ro-val{color:var(--bad)}
+.ro.is-good .ro-val{color:var(--good)}
+.ro.is-warn .ro-val{color:var(--warn)}
+
+.verdict{
+  font-family:var(--sans);font-size:13px;line-height:1.5;
+  border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:11px 13px;color:var(--ink);
+}
+.verdict strong{font-weight:600}
+
+/* ---------- fact chips ---------- */
+.chips{display:flex;flex-direction:column;gap:9px}
+.chip{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;
+  font-family:var(--sans);font-size:13px;line-height:1.5;
+}
+.chip-k{
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;padding:3px 7px;white-space:nowrap;margin-top:1px;
+}
+.chip-k.catch{color:var(--good);border:1px solid var(--good)}
+.chip-k.miss{color:var(--bad);border:1px solid var(--bad)}
+.chip-k.range{color:var(--muted);border:1px solid var(--line-strong)}
+
+/* ---------- data table ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:13.5px}
+caption{
+  text-align:left;padding:12px 14px;font-family:var(--mono);font-size:10.5px;
+  font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  border-bottom:1px solid var(--line);
+}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);
+}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.v-bad{color:var(--bad);font-weight:600}
+.v-good{color:var(--good);font-weight:600}
+
+/* ---------- diagram card ---------- */
+.card{
+  background:var(--surface);border:1px solid var(--line);padding:22px;box-shadow:var(--shadow);
+}
+.card + .card{margin-top:18px}
+.grid2 > .card + .card{margin-top:0}
+.diagram{width:100%;height:auto;display:block;overflow:visible}
+.dg-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;fill:var(--muted)}
+.dg-title{font-family:var(--sans);font-size:12px;font-weight:600;fill:var(--ink)}
+.dg-body{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+.dg-num{font-family:var(--mono);font-size:11px;fill:var(--accent);font-weight:500}
+
+.seg{display:flex;gap:0;border:1px solid var(--line);width:fit-content;margin-bottom:18px;flex-wrap:wrap}
+.seg button{
+  font-family:var(--sans);font-size:12.5px;font-weight:500;padding:7px 14px;
+  background:var(--surface);color:var(--muted);border:none;cursor:pointer;
+  border-right:1px solid var(--line);
+}
+.seg button:last-child{border-right:none}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* ---------- frame strip ---------- */
+.strip{display:flex;gap:3px;flex-wrap:wrap;margin:6px 0 14px}
+.cell{
+  width:34px;height:44px;border:1px solid var(--line-strong);background:var(--surface-2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-family:var(--mono);font-size:9px;color:var(--muted);
+}
+.cell .dot{width:7px;height:7px;border-radius:50%}
+.cell.det .dot{background:var(--good)}
+.cell.miss{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,transparent)}
+.cell.miss .dot{background:var(--bad)}
+
+.note{
+  font-family:var(--sans);font-size:12.5px;color:var(--muted);line-height:1.55;
+  max-width:70ch;border-left:2px solid var(--line-strong);padding-left:12px;
+}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.spacer{height:26px}
+footer{padding:44px 0 0;color:var(--muted);font-family:var(--sans);font-size:13px}
+footer p{max-width:70ch}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="bar-mark">Metric Bench</div>
+    <nav>
+      <a href="#shape">Comparison shape</a>
+      <a href="#ssim">SSIM</a>
+      <a href="#lpips">LPIPS</a>
+      <a href="#clip">CLIP</a>
+      <a href="#flow">Optical flow</a>
+      <a href="#arcface">ArcFace</a>
+      <a href="#disagree">Disagreements</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">Semester 1 · Backup material for questions</p>
+  <h1>How each of the nine metrics actually works</h1>
+  <p class="standfirst">
+    Every metric in the evaluation pipeline answers one question about a 16-frame AnimateDiff clip.
+    This page shows the mechanism behind each one — and lets you <em>compute two of them live</em>,
+    so the two headline findings of the report can be demonstrated rather than asserted.
+  </p>
+  <div class="meta-row">
+    <span>39 clips</span><span>16 frames · 512×512 · 8 fps</span><span>9 metrics</span><span>5 dimensions</span>
+  </div>
+</header>
+
+<!-- ===================== COMPARISON SHAPE ===================== -->
+<section id="shape">
+  <div class="sec-head">
+    <span class="dim">Before the metrics</span>
+    <h2>Two ways to compare 16 frames</h2>
+  </div>
+  <p class="lede">
+    Six of the nine metrics are the same measurement applied in two different shapes. The shape decides
+    which failure the metric can see at all, so it is worth settling before discussing any individual metric.
+  </p>
+
+  <div class="seg" role="group" aria-label="Comparison pattern">
+    <button id="btnConsec" aria-pressed="true">Consecutive</button>
+    <button id="btnAnchor" aria-pressed="false">Anchor-to-first</button>
+  </div>
+
+  <div class="card">
+    <svg class="diagram" viewBox="0 0 900 190" role="img" aria-labelledby="shapeTitle">
+      <title id="shapeTitle">Comparison patterns across 16 frames</title>
+      <g id="shapeFrames"></g>
+      <g id="shapeArcs"></g>
+      <text id="shapeCaption" class="dg-body" x="0" y="182">15 comparisons between neighbouring frames.</text>
+    </svg>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Consecutive catches abrupt change</h3>
+      <p style="margin:0;font-size:14px">
+        Frame <em>k</em> against frame <em>k+1</em>. A sudden jump — a limb that teleports, a face that
+        reorients between two frames — produces one large value in the vector of 15.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Anchor-to-first catches slow drift</h3>
+      <p style="margin:0;font-size:14px">
+        Every frame against frame 0. A clip can change very little at each step and still end up far from
+        where it started. Consecutive comparison is blind to that; anchor comparison is not. This is why
+        four of the nine metrics were added after the pilot.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SSIM ===================== -->
+<section id="ssim">
+  <div class="sec-head">
+    <span class="dim">Pixel structure</span>
+    <h2>SSIM — and why a camera pan destroys it</h2>
+  </div>
+  <p class="lede">
+    SSIM compares two images inside a sliding window, using local mean, variance and covariance. The window
+    sits at a <strong>fixed spatial position</strong> in both images. That single property explains the worst
+    result in the whole battery.
+  </p>
+
+  <div class="bench">
+    <div class="bench-stage">
+      <div class="frames">
+        <div class="frame-slot">
+          <canvas id="cvA" width="380" height="380" aria-label="Reference frame, frame 0"></canvas>
+          <div class="frame-cap">Frame 0 — reference</div>
+        </div>
+        <div class="frame-slot">
+          <canvas id="cvB" width="380" height="380" aria-label="Later frame, after camera pan"></canvas>
+          <div class="frame-cap">Frame k — after the pan</div>
+        </div>
+        <div class="frame-slot">
+          <canvas id="cvMap" width="380" height="380" aria-label="Per-window SSIM map"></canvas>
+          <div class="frame-cap">SSIM map — dark = low</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="ctrl">
+          <label class="ctrl-top" for="panRange">
+            <span>Camera pan between the two frames</span>
+            <span class="ctrl-val" id="panVal">0 px</span>
+          </label>
+          <input type="range" id="panRange" min="0" max="40" value="0" step="1">
+        </div>
+        <label class="toggle" for="artToggle">
+          <input type="checkbox" id="artToggle">
+          <span>Add a small local artefact (the “third hand” case)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="bench-side">
+      <div class="readouts">
+        <div class="ro" id="roSsim">
+          <div class="ro-label">SSIM, frame 0 vs frame k
+            <small>Position-dependent. Computed live in your browser.</small></div>
+          <div class="ro-val" id="ssimVal">1.000</div>
+        </div>
+        <div class="ro" id="roHist">
+          <div class="ro-label">Position-independent score
+            <small>Colour-distribution match. A stand-in for what CLIP does — not CLIP itself.</small></div>
+          <div class="ro-val" id="histVal">1.000</div>
+        </div>
+      </div>
+      <div class="verdict" id="ssimVerdict">
+        Move the pan slider. Nothing in the scene is breaking — only the framing moves.
+      </div>
+      <div class="chips">
+        <div class="chip"><span class="chip-k catch">Catches</span><span>Abrupt structural change at a fixed location; global collapse of image structure.</span></div>
+        <div class="chip"><span class="chip-k miss">Misses</span><span>Anything small relative to the frame — a duplicated hand, a missing finger — because the score is averaged over the whole image.</span></div>
+        <div class="chip"><span class="chip-k miss">Over-reacts to</span><span>Legitimate global camera motion, which moves every pixel out from under its window.</span></div>
+        <div class="chip"><span class="chip-k range">In the battery</span><span>SSIM-anchor ranges 0.181 (mountain pan) to 0.978 (candle). Mean by motion type: static 0.818, dynamic 0.738, smooth camera 0.552.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <p class="note">
+    <strong>What to say if asked:</strong> the two sliders reproduce the two findings of the report on the same
+    instrument. Panning drives SSIM to the floor while the scene is intact. The artefact toggle inserts a genuine
+    failure and SSIM barely moves. One metric, two opposite kinds of error — which is the argument for a suite
+    rather than a single score.
+  </p>
+</section>
+
+<!-- ===================== LPIPS ===================== -->
+<section id="lpips">
+  <div class="sec-head">
+    <span class="dim">Perception</span>
+    <h2>LPIPS — distance measured in a network’s features</h2>
+  </div>
+  <p class="lede">
+    LPIPS passes both images through a pretrained VGG-16, then compares the activation maps stage by stage
+    instead of comparing raw pixels. Because those activations encode texture and shape rather than exact
+    intensity, the distance tracks human judgement better than SSIM does.
+  </p>
+
+  <div class="card">
+    <svg class="diagram" viewBox="0 0 900 260" role="img" aria-labelledby="lpipsTitle">
+      <title id="lpipsTitle">LPIPS compares VGG activations at five stages, not raw pixels</title>
+      <g id="lpipsDiagram"></g>
+    </svg>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Why it was added twice</h3>
+      <p style="margin:0;font-size:14px">
+        LPIPS-consecutive detects flicker between neighbours. LPIPS-anchor-to-first detects accumulated
+        perceptual drift from the opening frame, and it became one of the two primary endpoints of the
+        Semester 2 comparison.
+      </p>
+    </div>
+    <div class="card">
+      <h3>It inherits the same blind spot</h3>
+      <p style="margin:0;font-size:14px">
+        The comparison is still positional — activations are compared at matching spatial locations. So LPIPS
+        over-penalises a camera pan just as SSIM does. In the battery the two worst LPIPS-anchor clips, 0.470
+        and 0.468, are both smooth-camera scenes that a human rates as fine.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CLIP ===================== -->
+<section id="clip">
+  <div class="sec-head">
+    <span class="dim">Semantics</span>
+    <h2>CLIP — comparing meaning instead of position</h2>
+  </div>
+  <p class="lede">
+    CLIP maps an image, or a piece of text, to a single vector. Similarity is the cosine of the angle between
+    two of those vectors. Nothing in that vector records <em>where</em> in the frame something sat, which is
+    exactly why CLIP survives a camera pan that destroys SSIM.
+  </p>
+
+  <div class="card">
+    <svg class="diagram" viewBox="0 0 900 300" role="img" aria-labelledby="clipTitle">
+      <title id="clipTitle">The three CLIP variants used in the pipeline</title>
+      <g id="clipDiagram"></g>
+    </svg>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="tablewrap">
+    <table>
+      <caption>The three CLIP variants and what each one is for</caption>
+      <thead>
+        <tr><th>Variant</th><th>Compares</th><th>Detects</th><th class="num">Range in battery</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>CLIP-prompt</td><td>Each frame against the prompt text</td><td>The clip drifting away from what was asked for</td><td class="num">0.27 – 0.37</td></tr>
+        <tr><td>CLIP frame-to-frame</td><td>Frame k against frame k+1</td><td>Semantic discontinuity between neighbours</td><td class="num">0.980 – 0.997</td></tr>
+        <tr><td>CLIP anchor-to-first</td><td>Frame k against frame 0</td><td>Long-term semantic drift — and false alarms from the pixel metrics</td><td class="num">0.92 – 0.99</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="spacer"></div>
+  <p class="note">
+    <strong>Expect this question:</strong> “your CLIP numbers only move between 0.96 and 0.99 — is that
+    meaningful?” The range is narrow because adjacent frames of one clip share most of their content, but the
+    discrimination is real: the mountain pan sits at 0.981 while the pixel metrics put it last in the dataset,
+    and that 0.06 spread against the worst clips is what resolves the disagreement.
+  </p>
+</section>
+
+<!-- ===================== OPTICAL FLOW ===================== -->
+<section id="flow">
+  <div class="sec-head">
+    <span class="dim">Motion</span>
+    <h2>Optical flow warping error — and where the estimator gives up</h2>
+  </div>
+  <p class="lede">
+    Estimate the motion field between two frames, use it to warp the earlier frame forward, then measure how
+    far the prediction lands from the real next frame. If the motion is coherent, the prediction is close.
+    The catch is that every estimator has a displacement range, and beyond it the estimate degrades.
+  </p>
+
+  <div class="bench">
+    <div class="bench-stage">
+      <div class="frames">
+        <div class="frame-slot">
+          <canvas id="fvA" width="380" height="380" aria-label="Frame k"></canvas>
+          <div class="frame-cap">Frame k</div>
+        </div>
+        <div class="frame-slot">
+          <canvas id="fvW" width="380" height="380" aria-label="Frame k warped forward by the estimated flow"></canvas>
+          <div class="frame-cap">Prediction — k warped by flow</div>
+        </div>
+        <div class="frame-slot">
+          <canvas id="fvE" width="380" height="380" aria-label="Warping error map"></canvas>
+          <div class="frame-cap">Error vs real frame k+1</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="ctrl">
+          <label class="ctrl-top" for="motRange">
+            <span>Real motion between the two frames</span>
+            <span class="ctrl-val" id="motVal">4 px</span>
+          </label>
+          <input type="range" id="motRange" min="0" max="24" value="4" step="1">
+        </div>
+        <div class="ctrl">
+          <label class="ctrl-top" for="srchRange">
+            <span>Estimator search range</span>
+            <span class="ctrl-val" id="srchVal">±8 px</span>
+          </label>
+          <input type="range" id="srchRange" min="2" max="14" value="8" step="1">
+        </div>
+      </div>
+    </div>
+
+    <div class="bench-side">
+      <div class="readouts">
+        <div class="ro" id="roFlow">
+          <div class="ro-label">Warping error
+            <small>Mean absolute difference, 0–255. Block-matching flow, computed live.</small></div>
+          <div class="ro-val" id="flowVal">0.0</div>
+        </div>
+        <div class="ro">
+          <div class="ro-label">Motion vs estimator range
+            <small>Whether the true displacement is inside what the estimator can resolve.</small></div>
+          <div class="ro-val" id="rangeVal" style="font-size:14px">within range</div>
+        </div>
+      </div>
+      <div class="verdict" id="flowVerdict">
+        Raise the motion above the search range and watch the error jump — the failure is in the estimator,
+        not in the video.
+      </div>
+      <div class="chips">
+        <div class="chip"><span class="chip-k catch">Catches</span><span>Incoherent motion — content that appears or moves in a way no motion field can explain.</span></div>
+        <div class="chip"><span class="chip-k miss">Over-reacts to</span><span>Large uniform global motion, which is precisely a smooth camera pan.</span></div>
+        <div class="chip"><span class="chip-k range">In the battery</span><span>2.6 to 28.8. The worst value, 28.8, is the mountain pan — a clip with no visible defect.</span></div>
+        <div class="chip"><span class="chip-k range">Semester 2</span><span>Farneback was replaced by RAFT as extension E1; the two agree at Spearman ρ = 0.982, so the Semester 1 ranking held.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <p class="note">
+    <strong>Honest framing:</strong> this bench uses simple block matching, not Farneback. The mechanism it
+    demonstrates is the one that matters — when true displacement exceeds what the estimator resolves, the flow
+    field is wrong and the warping error inflates even though the scene is perfectly coherent.
+  </p>
+</section>
+
+<!-- ===================== ARCFACE ===================== -->
+<section id="arcface">
+  <div class="sec-head">
+    <span class="dim">Identity</span>
+    <h2>ArcFace — and the detection rate that came free with it</h2>
+  </div>
+  <p class="lede">
+    On human-subject prompts a detector locates the face in each frame, and ArcFace maps that crop to a
+    512-dimensional identity vector. Identity preservation is the cosine similarity between frame 0’s vector
+    and each later one. The detector’s failures turned out to carry information of their own.
+  </p>
+
+  <div class="card">
+    <svg class="diagram" viewBox="0 0 900 210" role="img" aria-labelledby="afTitle">
+      <title id="afTitle">Face crop to identity embedding to cosine similarity</title>
+      <g id="afDiagram"></g>
+    </svg>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="seg" role="group" aria-label="Clip to inspect">
+    <button id="btnGoodClip" aria-pressed="true">Woman in blue jacket</button>
+    <button id="btnBadClip" aria-pressed="false">Basketball slam dunk</button>
+  </div>
+
+  <div class="card">
+    <h3 id="afClipName">human_static_detailed_001 — the anchor case for “good”</h3>
+    <div class="strip" id="afStrip"></div>
+    <div class="readouts" style="max-width:520px">
+      <div class="ro" id="afRoId">
+        <div class="ro-label">ArcFace identity, anchor-to-first</div>
+        <div class="ro-val" id="afId">0.914</div>
+      </div>
+      <div class="ro" id="afRoDet">
+        <div class="ro-label">Frames with a detected face</div>
+        <div class="ro-val" id="afDet">16 / 16</div>
+      </div>
+      <div class="ro">
+        <div class="ro-label">Pixel metrics on the same clip <small>SSIM-anchor · LPIPS-anchor · flow</small></div>
+        <div class="ro-val" id="afPix" style="font-size:14px">0.855 · 0.129 · 3.84</div>
+      </div>
+    </div>
+    <p style="margin:16px 0 0;font-size:14px;max-width:64ch" id="afNote">
+      Identity holds, the detector never loses the face, and the pixel metrics agree. This clip is the anchor
+      that calibrates the severity scale for everything else.
+    </p>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="tablewrap">
+    <table>
+      <caption>ArcFace across the 13 human clips — 10 scored, 3 with no detectable face at all</caption>
+      <thead>
+        <tr><th>Clip</th><th class="num">Identity</th><th class="num">Frames detected</th><th>Human rating</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Woman in blue jacket, window portrait</td><td class="num v-good">0.914</td><td class="num">16 / 16</td><td>No visible failure</td></tr>
+        <tr><td>Elderly man reading</td><td class="num">0.859</td><td class="num">16 / 16</td><td>Missing little finger</td></tr>
+        <tr><td>Musician with violin, zoom-in</td><td class="num">0.466</td><td class="num">16 / 16</td><td>Face stable — the metric is reacting to the zoom</td></tr>
+        <tr><td>Skateboarder over a rail</td><td class="num v-bad">0.269</td><td class="num">16 / 16</td><td>Severe deformation, blurred face</td></tr>
+        <tr><td>Basketball slam dunk</td><td class="num v-bad">0.250</td><td class="num v-bad">6 / 16</td><td>Third hand, duplicate ball</td></tr>
+        <tr><td>Woman speaking, slow zoom out</td><td class="num">—</td><td class="num v-bad">0 / 16</td><td>Under-motion; face never renders properly</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="spacer"></div>
+  <p class="note">
+    Three of the thirteen human clips returned no face in any frame, and all three were independently flagged
+    as failures by visual inspection. That is why detection rate is reported as a metric in its own right and
+    not treated as a missing value.
+  </p>
+</section>
+
+<!-- ===================== DISAGREEMENTS ===================== -->
+<section id="disagree">
+  <div class="sec-head">
+    <span class="dim">The two findings</span>
+    <h2>Where the metrics and the human disagree</h2>
+  </div>
+  <p class="lede">
+    Both findings of the report are the same observation from opposite sides: a whole-frame positional metric
+    cannot tell the difference between the frame moving and the content breaking.
+  </p>
+
+  <div class="tablewrap">
+    <table>
+      <caption>The two cases, with the real values from the battery</caption>
+      <thead>
+        <tr><th>Metric</th><th class="num">Mountain pan</th><th class="num">Basketball dunk</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>SSIM anchor-to-first</td><td class="num v-bad">0.181</td><td class="num">0.858</td></tr>
+        <tr><td>LPIPS anchor-to-first</td><td class="num v-bad">0.470</td><td class="num">0.130</td></tr>
+        <tr><td>Optical flow error</td><td class="num v-bad">28.80</td><td class="num">5.11</td></tr>
+        <tr><td>CLIP anchor-to-first</td><td class="num v-good">0.981</td><td class="num">0.979</td></tr>
+        <tr><td>ArcFace identity</td><td class="num">not applicable</td><td class="num v-bad">0.250</td></tr>
+        <tr><td>Frames with a detected face</td><td class="num">not applicable</td><td class="num v-bad">6 / 16</td></tr>
+        <tr><td><strong>Human verdict</strong></td><td class="num v-good">no visible failure</td><td class="num v-bad">severe</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>The rule that follows from the left column</h3>
+      <p style="margin:0;font-size:14px">
+        On smooth-camera prompts, report CLIP-anchor beside the pixel and flow metrics. If CLIP-anchor stays
+        above roughly 0.97 while the pixel metrics collapse, the signal is global motion, not content drift.
+      </p>
+    </div>
+    <div class="card">
+      <h3>The rule that follows from the right column</h3>
+      <p style="margin:0;font-size:14px">
+        On human-subject prompts, report ArcFace and its detection rate beside the pixel metrics. A sharp
+        identity drop or a detection failure that the pixel metrics do not show means a localised severe
+        failure is being averaged away.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>
+    <strong>What is computed live on this page:</strong> SSIM, the colour-distribution score, the block-matching
+    flow field and its warping error, all in your browser on synthetic frames. <strong>What is drawn as a
+    diagram:</strong> LPIPS, CLIP and ArcFace, because they require pretrained networks that cannot run here.
+    Every number quoted from the battery comes from <span style="font-family:var(--mono);font-size:12px">metrics/baseline_summary.csv</span>.
+  </p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- shared synthetic world ---------------- */
+  const W = 380, WORLD_PAD = 60, WORLD_W = W + WORLD_PAD;
+
+  // deterministic pseudo-random
+  let seed = 20260904;
+  function rnd(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+
+  const world = document.createElement('canvas');
+  world.width = WORLD_W; world.height = W;
+  (function paintWorld(){
+    const c = world.getContext('2d');
+    const sky = c.createLinearGradient(0,0,0,W);
+    sky.addColorStop(0,'#20364a'); sky.addColorStop(0.55,'#5c8099'); sky.addColorStop(1,'#a9c3ce');
+    c.fillStyle = sky; c.fillRect(0,0,WORLD_W,W);
+
+    c.fillStyle = '#f0dcae';
+    c.beginPath(); c.arc(WORLD_W*0.74, W*0.20, 17, 0, Math.PI*2); c.fill();
+
+    // far ridge
+    c.fillStyle = '#476579';
+    c.beginPath(); c.moveTo(0, W*0.62);
+    const peaksFar = [[0.10,0.44],[0.24,0.55],[0.38,0.38],[0.55,0.52],[0.70,0.36],[0.86,0.50],[1.0,0.42]];
+    peaksFar.forEach(p => c.lineTo(WORLD_W*p[0], W*p[1]));
+    c.lineTo(WORLD_W, W); c.lineTo(0, W); c.closePath(); c.fill();
+
+    // near ridge
+    c.fillStyle = '#2f4a58';
+    c.beginPath(); c.moveTo(0, W*0.78);
+    const peaksNear = [[0.08,0.66],[0.20,0.74],[0.33,0.58],[0.47,0.72],[0.62,0.60],[0.78,0.71],[0.92,0.62],[1.0,0.70]];
+    peaksNear.forEach(p => c.lineTo(WORLD_W*p[0], W*p[1]));
+    c.lineTo(WORLD_W, W); c.lineTo(0, W); c.closePath(); c.fill();
+
+    // snow caps
+    c.fillStyle = '#dfe9ee';
+    peaksNear.forEach(p => {
+      const x = WORLD_W*p[0], y = W*p[1];
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x-9, y+13); c.lineTo(x+9, y+13); c.closePath(); c.fill();
+    });
+
+    // ground
+    c.fillStyle = '#1d3128'; c.fillRect(0, W*0.80, WORLD_W, W*0.20);
+
+    // trees — high-frequency vertical structure so a pan is visible
+    for (let i = 0; i < 130; i++){
+      const x = rnd()*WORLD_W, y = W*(0.80 + rnd()*0.19), h = 9 + rnd()*15;
+      c.fillStyle = rnd() > 0.5 ? '#14261e' : '#25402f';
+      c.beginPath(); c.moveTo(x, y-h); c.lineTo(x-h*0.34, y); c.lineTo(x+h*0.34, y); c.closePath(); c.fill();
+    }
+    // texture grain
+    const img = c.getImageData(0,0,WORLD_W,W), d = img.data;
+    for (let i = 0; i < d.length; i += 4){
+      const n = (rnd()-0.5) * 15;
+      d[i] += n; d[i+1] += n; d[i+2] += n;
+    }
+    c.putImageData(img,0,0);
+  })();
+
+  function cropWorld(ctx, offsetX){
+    ctx.drawImage(world, offsetX, 0, W, W, 0, 0, W, W);
+  }
+  function drawArtefact(ctx){
+    // a small hallucinated blob: ~2.4% of frame area, the "third hand" analogue
+    ctx.save();
+    ctx.fillStyle = '#c9a27a';
+    ctx.beginPath(); ctx.ellipse(W*0.30, W*0.46, 22, 30, -0.35, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#b58c63';
+    for (let i = 0; i < 4; i++){
+      ctx.beginPath();
+      ctx.ellipse(W*0.30 - 14 + i*9, W*0.46 - 30, 4.5, 13, -0.35 + i*0.12, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  /* ---------------- metric maths ---------------- */
+  function grayOf(ctx){
+    const d = ctx.getImageData(0,0,W,W).data;
+    const g = new Float32Array(W*W);
+    for (let i = 0, p = 0; i < g.length; i++, p += 4){
+      g[i] = 0.299*d[p] + 0.587*d[p+1] + 0.114*d[p+2];
+    }
+    return g;
+  }
+
+  function ssim(a, b, win, stride){
+    const C1 = (0.01*255)**2, C2 = (0.03*255)**2;
+    const cells = []; let sum = 0, n = 0, N = win*win;
+    for (let y = 0; y + win <= W; y += stride){
+      for (let x = 0; x + win <= W; x += stride){
+        let ma = 0, mb = 0;
+        for (let j = 0; j < win; j++){
+          const row = (y+j)*W + x;
+          for (let i = 0; i < win; i++){ ma += a[row+i]; mb += b[row+i]; }
+        }
+        ma /= N; mb /= N;
+        let va = 0, vb = 0, cov = 0;
+        for (let j = 0; j < win; j++){
+          const row = (y+j)*W + x;
+          for (let i = 0; i < win; i++){
+            const da = a[row+i] - ma, db = b[row+i] - mb;
+            va += da*da; vb += db*db; cov += da*db;
+          }
+        }
+        va /= (N-1); vb /= (N-1); cov /= (N-1);
+        const s = ((2*ma*mb + C1) * (2*cov + C2)) / ((ma*ma + mb*mb + C1) * (va + vb + C2));
+        cells.push({x, y, s}); sum += s; n++;
+      }
+    }
+    return { mean: sum/n, cells, win, stride };
+  }
+
+  function histScore(ctxA, ctxB){
+    const bins = 4, size = bins*bins*bins;
+    function hist(ctx){
+      const d = ctx.getImageData(0,0,W,W).data, h = new Float64Array(size);
+      for (let p = 0; p < d.length; p += 4){
+        const r = (d[p]*bins/256)|0, g = (d[p+1]*bins/256)|0, b = (d[p+2]*bins/256)|0;
+        h[(r*bins + g)*bins + b]++;
+      }
+      const tot = W*W;
+      for (let i = 0; i < size; i++) h[i] /= tot;
+      return h;
+    }
+    const ha = hist(ctxA), hb = hist(ctxB);
+    let inter = 0;
+    for (let i = 0; i < size; i++) inter += Math.min(ha[i], hb[i]);
+    return inter;
+  }
+
+  /* ---------------- SSIM bench ---------------- */
+  const cvA = document.getElementById('cvA'), ctxA = cvA.getContext('2d', {willReadFrequently:true});
+  const cvB = document.getElementById('cvB'), ctxB = cvB.getContext('2d', {willReadFrequently:true});
+  const cvMap = document.getElementById('cvMap'), ctxMap = cvMap.getContext('2d');
+  const panRange = document.getElementById('panRange'), panVal = document.getElementById('panVal');
+  const artToggle = document.getElementById('artToggle');
+  const ssimValEl = document.getElementById('ssimVal'), histValEl = document.getElementById('histVal');
+  const roSsim = document.getElementById('roSsim'), roHist = document.getElementById('roHist');
+  const ssimVerdict = document.getElementById('ssimVerdict');
+
+  function classify(el, v, goodAbove, badBelow){
+    el.classList.remove('is-good','is-bad','is-warn');
+    if (v >= goodAbove) el.classList.add('is-good');
+    else if (v <= badBelow) el.classList.add('is-bad');
+    else el.classList.add('is-warn');
+  }
+
+  function renderSsimBench(){
+    const pan = +panRange.value, art = artToggle.checked;
+    panVal.textContent = pan + ' px';
+
+    cropWorld(ctxA, 0);
+    cropWorld(ctxB, pan);
+    if (art) drawArtefact(ctxB);
+
+    const s = ssim(grayOf(ctxA), grayOf(ctxB), 8, 8);
+    const h = histScore(ctxA, ctxB);
+
+    ssimValEl.textContent = s.mean.toFixed(3);
+    histValEl.textContent = h.toFixed(3);
+    classify(roSsim, s.mean, 0.90, 0.60);
+    classify(roHist, h, 0.90, 0.60);
+
+    // SSIM map
+    ctxMap.fillStyle = getComputedStyle(document.body).getPropertyValue('--surface-2') || '#eee';
+    ctxMap.fillRect(0,0,W,W);
+    s.cells.forEach(c => {
+      const v = Math.max(0, Math.min(1, c.s));
+      const shade = Math.round(30 + v*205);
+      ctxMap.fillStyle = 'rgb(' + shade + ',' + shade + ',' + Math.round(shade*0.97) + ')';
+      ctxMap.fillRect(c.x, c.y, s.win, s.win);
+    });
+
+    let msg;
+    if (pan === 0 && !art){
+      msg = 'Identical frames. Both scores sit at their maximum — this is the control.';
+    } else if (pan > 0 && !art){
+      msg = '<strong>Nothing has broken.</strong> The camera moved ' + pan + ' pixels and SSIM fell to ' +
+            s.mean.toFixed(3) + ', while the position-independent score holds at ' + h.toFixed(3) +
+            '. This is the mountain-pan case: SSIM-anchor 0.181, CLIP-anchor 0.981.';
+    } else if (pan === 0 && art){
+      msg = '<strong>Something has genuinely broken</strong> — an extra hand has appeared — and SSIM is still ' +
+            s.mean.toFixed(3) + '. The artefact is small relative to the frame, so the average absorbs it. ' +
+            'Note that the position-independent score misses it too, at ' + h.toFixed(3) +
+            ': <strong>every whole-frame metric fails here.</strong> Only a metric aimed at one region catches ' +
+            'it — which is why ArcFace read 0.250 on the basketball clip while SSIM-anchor read 0.858.';
+    } else {
+      msg = 'Both at once: a pan of ' + pan + ' px and a real artefact. SSIM reads ' + s.mean.toFixed(3) +
+            ' — and cannot tell you which of the two caused it. That ambiguity is the argument for the suite.';
+    }
+    ssimVerdict.innerHTML = msg;
+  }
+
+  panRange.addEventListener('input', renderSsimBench);
+  artToggle.addEventListener('change', renderSsimBench);
+
+  /* ---------------- optical flow bench ---------------- */
+  const fvA = document.getElementById('fvA'), fctxA = fvA.getContext('2d', {willReadFrequently:true});
+  const fvW = document.getElementById('fvW'), fctxW = fvW.getContext('2d');
+  const fvE = document.getElementById('fvE'), fctxE = fvE.getContext('2d');
+  const motRange = document.getElementById('motRange'), motVal = document.getElementById('motVal');
+  const srchRange = document.getElementById('srchRange'), srchVal = document.getElementById('srchVal');
+  const flowValEl = document.getElementById('flowVal'), rangeValEl = document.getElementById('rangeVal');
+  const roFlow = document.getElementById('roFlow'), flowVerdict = document.getElementById('flowVerdict');
+
+  const fbuf = document.createElement('canvas'); fbuf.width = W; fbuf.height = W;
+  const fbctx = fbuf.getContext('2d', {willReadFrequently:true});
+
+  function renderFlowBench(){
+    const mot = +motRange.value, srch = +srchRange.value;
+    motVal.textContent = mot + ' px';
+    srchVal.textContent = '±' + srch + ' px';
+
+    cropWorld(fctxA, 0);              // frame k
+    cropWorld(fbctx, mot);            // frame k+1 (truth)
+    const gA = grayOf(fctxA), gB = grayOf(fbctx);
+
+    // block-matching flow: for each block of B, find best match in A within ±srch
+    const B = 20, flow = [];
+    for (let by = 0; by + B <= W; by += B){
+      for (let bx = 0; bx + B <= W; bx += B){
+        let best = Infinity, bdx = 0, bdy = 0;
+        for (let dy = -srch; dy <= srch; dy += 2){
+          for (let dx = -srch; dx <= srch; dx += 2){
+            let sad = 0;
+            for (let j = 0; j < B; j += 3){
+              const ry = by + j, sy = ry + dy;
+              if (sy < 0 || sy >= W) { sad = Infinity; break; }
+              for (let i = 0; i < B; i += 3){
+                const sx = bx + i + dx;
+                if (sx < 0 || sx >= W) { sad = Infinity; break; }
+                sad += Math.abs(gB[ry*W + bx + i] - gA[sy*W + sx]);
+              }
+              if (sad === Infinity) break;
+            }
+            if (sad < best){ best = sad; bdx = dx; bdy = dy; }
+          }
+        }
+        flow.push({bx, by, dx: bdx, dy: bdy});
+      }
+    }
+
+    // warp frame k forward by the estimated flow
+    const src = fctxA.getImageData(0,0,W,W);
+    const dst = fctxW.createImageData(W,W);
+    flow.forEach(f => {
+      for (let j = 0; j < B; j++){
+        for (let i = 0; i < B; i++){
+          const tx = f.bx + i, ty = f.by + j;
+          const sx = Math.max(0, Math.min(W-1, tx + f.dx));
+          const sy = Math.max(0, Math.min(W-1, ty + f.dy));
+          const s4 = (sy*W + sx)*4, t4 = (ty*W + tx)*4;
+          dst.data[t4] = src.data[s4];
+          dst.data[t4+1] = src.data[s4+1];
+          dst.data[t4+2] = src.data[s4+2];
+          dst.data[t4+3] = 255;
+        }
+      }
+    });
+    fctxW.putImageData(dst,0,0);
+
+    // error against the true frame k+1
+    const truth = fbctx.getImageData(0,0,W,W);
+    const err = fctxE.createImageData(W,W);
+    let total = 0;
+    for (let p = 0; p < truth.data.length; p += 4){
+      const e = (Math.abs(dst.data[p]-truth.data[p]) +
+                 Math.abs(dst.data[p+1]-truth.data[p+1]) +
+                 Math.abs(dst.data[p+2]-truth.data[p+2])) / 3;
+      total += e;
+      const v = Math.min(255, e*4);
+      err.data[p] = 22 + v; err.data[p+1] = 26 + v*0.35; err.data[p+2] = 32 + v*0.30; err.data[p+3] = 255;
+    }
+    fctxE.putImageData(err,0,0);
+
+    const mean = total / (W*W);
+    flowValEl.textContent = mean.toFixed(1);
+    classify(roFlow, 30 - mean, 30 - 6, 30 - 16);
+
+    const inRange = mot <= srch;
+    rangeValEl.textContent = inRange ? 'within range' : 'exceeds range';
+    rangeValEl.style.color = inRange ? 'var(--good)' : 'var(--bad)';
+
+    if (mot === 0){
+      flowVerdict.innerHTML = 'No motion at all. The prediction is the frame itself, so the error is near zero.';
+    } else if (inRange){
+      flowVerdict.innerHTML = 'Motion of ' + mot + ' px is inside the ±' + srch + ' px the estimator can resolve, ' +
+        'so the flow field is right and the warping error stays low at ' + mean.toFixed(1) + '.';
+    } else {
+      flowVerdict.innerHTML = '<strong>Motion of ' + mot + ' px exceeds the ±' + srch + ' px search range.</strong> ' +
+        'The estimator returns a wrong field, the warp lands in the wrong place, and the error climbs to ' +
+        mean.toFixed(1) + ' — even though the scene is perfectly coherent. This is the mechanism behind the ' +
+        'mountain pan scoring 28.8, the worst flow error in the battery.';
+    }
+  }
+
+  motRange.addEventListener('input', renderFlowBench);
+  srchRange.addEventListener('input', renderFlowBench);
+
+  /* ---------------- comparison-shape diagram ---------------- */
+  const framesG = document.getElementById('shapeFrames');
+  const arcsG = document.getElementById('shapeArcs');
+  const capEl = document.getElementById('shapeCaption');
+  const btnConsec = document.getElementById('btnConsec');
+  const btnAnchor = document.getElementById('btnAnchor');
+  const NF = 16, FW = 44, FH = 54, GAP = 10, TOP = 78;
+
+  function svgEl(n, attrs){
+    const e = document.createElementNS('http://www.w3.org/2000/svg', n);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function fx(i){ return i*(FW+GAP); }
+
+  (function buildFrames(){
+    for (let i = 0; i < NF; i++){
+      framesG.appendChild(svgEl('rect', {
+        x: fx(i), y: TOP, width: FW, height: FH,
+        fill: 'var(--surface-2)', stroke: 'var(--line-strong)', 'stroke-width': 1
+      }));
+      const t = svgEl('text', { x: fx(i)+FW/2, y: TOP+FH/2+4, 'text-anchor':'middle', class:'dg-num' });
+      t.textContent = i;
+      framesG.appendChild(t);
+    }
+  })();
+
+  function drawArcs(mode){
+    arcsG.textContent = '';
+    if (mode === 'consec'){
+      for (let i = 0; i < NF-1; i++){
+        const x1 = fx(i)+FW/2, x2 = fx(i+1)+FW/2, y = TOP-4;
+        const d = 'M ' + x1 + ' ' + y + ' C ' + x1 + ' ' + (y-24) + ', ' + x2 + ' ' + (y-24) + ', ' + x2 + ' ' + y;
+        arcsG.appendChild(svgEl('path', { d, fill:'none', stroke:'var(--accent)', 'stroke-width':1.4, opacity:0.85 }));
+      }
+      capEl.textContent = '15 comparisons, each between two neighbouring frames. Sensitive to abrupt change, blind to slow drift.';
+      framesG.querySelectorAll('rect').forEach(r => r.setAttribute('fill','var(--surface-2)'));
+    } else {
+      const x1 = fx(0)+FW/2;
+      for (let i = 1; i < NF; i++){
+        const x2 = fx(i)+FW/2, y = TOP-4, lift = 16 + i*2.6;
+        const d = 'M ' + x1 + ' ' + y + ' C ' + (x1+30) + ' ' + (y-lift) + ', ' + (x2-30) + ' ' + (y-lift) + ', ' + x2 + ' ' + y;
+        arcsG.appendChild(svgEl('path', { d, fill:'none', stroke:'var(--accent)', 'stroke-width':1.2, opacity:0.7 }));
+      }
+      capEl.textContent = '15 comparisons, every frame against frame 0. Sensitive to accumulated drift, which is what the pilot showed the original metric set was missing.';
+      framesG.querySelectorAll('rect').forEach((r,i) =>
+        r.setAttribute('fill', i === 0 ? 'var(--accent-soft)' : 'var(--surface-2)'));
+      framesG.querySelectorAll('rect')[0].setAttribute('stroke','var(--accent)');
+    }
+  }
+
+  btnConsec.addEventListener('click', () => {
+    btnConsec.setAttribute('aria-pressed','true'); btnAnchor.setAttribute('aria-pressed','false');
+    framesG.querySelectorAll('rect')[0].setAttribute('stroke','var(--line-strong)');
+    drawArcs('consec');
+  });
+  btnAnchor.addEventListener('click', () => {
+    btnAnchor.setAttribute('aria-pressed','true'); btnConsec.setAttribute('aria-pressed','false');
+    drawArcs('anchor');
+  });
+
+  /* ---------------- static diagrams ---------------- */
+  function txt(g, x, y, s, cls, anchor){
+    const t = svgEl('text', { x, y, class: cls || 'dg-body' });
+    if (anchor) t.setAttribute('text-anchor', anchor);
+    t.textContent = s; g.appendChild(t); return t;
+  }
+  function box(g, x, y, w, h, fill, stroke){
+    g.appendChild(svgEl('rect', { x, y, width:w, height:h, fill: fill||'var(--surface-2)',
+      stroke: stroke||'var(--line-strong)', 'stroke-width':1 }));
+  }
+  function arrow(g, x1, y1, x2, y2){
+    g.appendChild(svgEl('path', { d:'M '+x1+' '+y1+' L '+x2+' '+y2, stroke:'var(--line-strong)', 'stroke-width':1.4, fill:'none' }));
+    const a = 5, ang = Math.atan2(y2-y1, x2-x1);
+    g.appendChild(svgEl('path', {
+      d:'M '+x2+' '+y2+' L '+(x2-a*Math.cos(ang-0.5))+' '+(y2-a*Math.sin(ang-0.5))+
+        ' L '+(x2-a*Math.cos(ang+0.5))+' '+(y2-a*Math.sin(ang+0.5))+' Z',
+      fill:'var(--line-strong)'
+    }));
+  }
+
+  (function lpips(){
+    const g = document.getElementById('lpipsDiagram');
+    txt(g, 0, 14, 'Frame 0', 'dg-title');
+    txt(g, 0, 150, 'Frame k', 'dg-title');
+    box(g, 0, 24, 62, 62, 'var(--accent-soft)', 'var(--accent)');
+    box(g, 0, 160, 62, 62, 'var(--accent-soft)', 'var(--accent)');
+
+    const stages = [
+      {x:130, w:52, h:52, l:'conv1'},
+      {x:220, w:44, h:44, l:'conv2'},
+      {x:300, w:36, h:36, l:'conv3'},
+      {x:372, w:28, h:28, l:'conv4'},
+      {x:436, w:22, h:22, l:'conv5'}
+    ];
+    stages.forEach(s => {
+      box(g, s.x, 55 - s.h/2 + 0, s.w, s.h);
+      box(g, s.x, 191 - s.h/2, s.w, s.h);
+      txt(g, s.x + s.w/2, 24, s.l, 'dg-label', 'middle');
+    });
+    arrow(g, 66, 55, 126, 55);
+    arrow(g, 66, 191, 126, 191);
+    for (let i = 0; i < stages.length-1; i++){
+      arrow(g, stages[i].x+stages[i].w+3, 55, stages[i+1].x-3, 55);
+      arrow(g, stages[i].x+stages[i].w+3, 191, stages[i+1].x-3, 191);
+    }
+    // vertical difference brackets
+    stages.forEach(s => {
+      g.appendChild(svgEl('path', {
+        d:'M '+(s.x+s.w/2)+' '+(55+s.h/2+3)+' L '+(s.x+s.w/2)+' '+(191-s.h/2-3),
+        stroke:'var(--accent)', 'stroke-width':1.2, 'stroke-dasharray':'3 3', fill:'none'
+      }));
+    });
+    txt(g, 300, 128, 'squared difference at every stage, weighted, then summed', 'dg-label', 'middle');
+
+    box(g, 520, 92, 128, 62, 'var(--accent-soft)', 'var(--accent)');
+    txt(g, 584, 118, 'LPIPS distance', 'dg-title', 'middle');
+    txt(g, 584, 136, 'lower is better', 'dg-label', 'middle');
+    arrow(g, 470, 123, 516, 123);
+
+    txt(g, 680, 60, 'The comparison still happens at', 'dg-body');
+    txt(g, 680, 78, 'matching spatial positions — so a', 'dg-body');
+    txt(g, 680, 96, 'camera pan inflates LPIPS for the', 'dg-body');
+    txt(g, 680, 114, 'same reason it destroys SSIM.', 'dg-body');
+    txt(g, 680, 146, 'Battery range', 'dg-label');
+    txt(g, 680, 166, '0.04 – 0.29 consecutive', 'dg-num');
+    txt(g, 680, 184, '0.13 – 0.47 anchor-to-first', 'dg-num');
+  })();
+
+  (function clip(){
+    const g = document.getElementById('clipDiagram');
+    txt(g, 0, 16, 'Prompt text', 'dg-title');
+    box(g, 0, 26, 168, 40, 'var(--surface-2)');
+    txt(g, 10, 51, '“a slow camera pan across…”', 'dg-body');
+
+    txt(g, 0, 106, 'Frame 0', 'dg-title');
+    box(g, 0, 116, 56, 56, 'var(--accent-soft)', 'var(--accent)');
+    txt(g, 96, 106, 'Frame k', 'dg-title');
+    box(g, 96, 116, 56, 56, 'var(--surface-2)');
+    txt(g, 192, 106, 'Frame k+1', 'dg-title');
+    box(g, 192, 116, 56, 56, 'var(--surface-2)');
+
+    box(g, 320, 60, 120, 130, 'var(--surface-2)');
+    txt(g, 380, 100, 'CLIP', 'dg-title', 'middle');
+    txt(g, 380, 120, 'encoder', 'dg-title', 'middle');
+    txt(g, 380, 148, 'image and text', 'dg-label', 'middle');
+    txt(g, 380, 164, 'into one space', 'dg-label', 'middle');
+
+    arrow(g, 172, 46, 316, 92);
+    arrow(g, 60, 144, 316, 130);
+    arrow(g, 156, 144, 316, 140);
+    arrow(g, 252, 144, 316, 150);
+
+    // embedding space
+    box(g, 500, 40, 250, 170, 'var(--surface-2)');
+    txt(g, 625, 30, 'shared 512-d embedding space', 'dg-label', 'middle');
+    const pts = [
+      {x:600, y:96, l:'frame 0', c:'var(--accent)'},
+      {x:614, y:104, l:'frame k', c:'var(--accent)'},
+      {x:628, y:112, l:'frame k+1', c:'var(--accent)'},
+      {x:690, y:158, l:'prompt', c:'var(--warn)'}
+    ];
+    pts.forEach(p => {
+      g.appendChild(svgEl('circle', { cx:p.x, cy:p.y, r:5, fill:p.c }));
+    });
+    txt(g, 520, 90, 'frames cluster', 'dg-label');
+    txt(g, 520, 106, 'tightly together', 'dg-label');
+    txt(g, 660, 178, 'prompt', 'dg-label');
+    g.appendChild(svgEl('path', { d:'M 604 100 L 686 154', stroke:'var(--warn)', 'stroke-width':1.2, 'stroke-dasharray':'3 3' }));
+    g.appendChild(svgEl('path', { d:'M 602 98 L 626 110', stroke:'var(--accent)', 'stroke-width':1.6 }));
+
+    txt(g, 500, 236, 'Similarity is the cosine of the angle between two vectors — nothing in the vector', 'dg-body');
+    txt(g, 500, 254, 'records where in the frame the content sat, which is why a pan barely moves it.', 'dg-body');
+    txt(g, 0, 236, 'Three measurements from one encoder:', 'dg-title');
+    txt(g, 0, 256, 'frame↔prompt · frame↔next frame · frame↔frame 0', 'dg-num');
+  })();
+
+  (function arcface(){
+    const g = document.getElementById('afDiagram');
+    box(g, 0, 40, 96, 96, 'var(--surface-2)');
+    txt(g, 48, 30, 'full frame', 'dg-label', 'middle');
+    g.appendChild(svgEl('rect', { x:30, y:60, width:38, height:44, fill:'none', stroke:'var(--accent)', 'stroke-width':1.6 }));
+    txt(g, 48, 152, 'detector finds the face', 'dg-label', 'middle');
+
+    arrow(g, 104, 88, 150, 88);
+    box(g, 156, 56, 64, 64, 'var(--accent-soft)', 'var(--accent)');
+    txt(g, 188, 46, 'face crop', 'dg-label', 'middle');
+
+    arrow(g, 228, 88, 274, 88);
+    box(g, 280, 50, 116, 76, 'var(--surface-2)');
+    txt(g, 338, 84, 'ArcFace', 'dg-title', 'middle');
+    txt(g, 338, 102, 'embedding', 'dg-title', 'middle');
+
+    arrow(g, 404, 88, 450, 88);
+    txt(g, 456, 70, '512-dimensional', 'dg-label');
+    txt(g, 456, 92, 'identity vector', 'dg-title');
+    txt(g, 456, 118, 'one per frame', 'dg-label');
+
+    arrow(g, 590, 88, 636, 88);
+    box(g, 642, 50, 190, 76, 'var(--accent-soft)', 'var(--accent)');
+    txt(g, 737, 78, 'cosine similarity', 'dg-title', 'middle');
+    txt(g, 737, 98, 'frame 0 vs every later frame', 'dg-label', 'middle');
+    txt(g, 737, 116, 'averaged over detected frames', 'dg-label', 'middle');
+
+    txt(g, 0, 184, 'If the detector finds no face at all, there is no vector to compare — and that failure is itself recorded as a score.', 'dg-body');
+  })();
+
+  /* ---------------- ArcFace clip switcher ---------------- */
+  const clips = {
+    good: {
+      name: 'human_static_detailed_001 — the anchor case for “good”',
+      id: '0.914', det: 16, pix: '0.855 · 0.129 · 3.84',
+      note: 'Identity holds, the detector never loses the face, and the pixel metrics agree. This clip is the ' +
+            'anchor that calibrates the severity scale for everything else.'
+    },
+    bad: {
+      name: 'human_dynamic_simple_001 — third hand and duplicate basketball',
+      id: '0.250', det: 6, pix: '0.858 · 0.130 · 5.11',
+      note: 'The pixel metrics are almost identical to the good clip — 0.858 against 0.855 on SSIM-anchor — ' +
+            'yet this is the clip visual inspection rates as the most severe failure in the battery. ' +
+            'ArcFace separates them by a factor of three, and the detector loses the face on 10 of 16 frames.'
+    }
+  };
+  const afStrip = document.getElementById('afStrip');
+  const btnGood = document.getElementById('btnGoodClip'), btnBad = document.getElementById('btnBadClip');
+  const afRoId = document.getElementById('afRoId'), afRoDet = document.getElementById('afRoDet');
+
+  function showClip(key){
+    const c = clips[key];
+    document.getElementById('afClipName').textContent = c.name;
+    document.getElementById('afId').textContent = c.id;
+    document.getElementById('afDet').textContent = c.det + ' / 16';
+    document.getElementById('afPix').textContent = c.pix;
+    document.getElementById('afNote').textContent = c.note;
+    afRoId.classList.remove('is-good','is-bad');
+    afRoDet.classList.remove('is-good','is-bad');
+    afRoId.classList.add(key === 'good' ? 'is-good' : 'is-bad');
+    afRoDet.classList.add(key === 'good' ? 'is-good' : 'is-bad');
+
+    afStrip.textContent = '';
+    // frames without a detected face, for the basketball clip
+    const lost = new Set([2,3,6,7,9,10,12,13,14,15]);
+    for (let i = 0; i < 16; i++){
+      const det = key === 'good' ? true : !lost.has(i);
+      const cell = document.createElement('div');
+      cell.className = 'cell ' + (det ? 'det' : 'miss');
+      cell.innerHTML = '<span class="dot"></span><span>' + i + '</span>';
+      cell.title = det ? 'Frame ' + i + ': face detected' : 'Frame ' + i + ': no face detected';
+      afStrip.appendChild(cell);
+    }
+  }
+  btnGood.addEventListener('click', () => {
+    btnGood.setAttribute('aria-pressed','true'); btnBad.setAttribute('aria-pressed','false'); showClip('good');
+  });
+  btnBad.addEventListener('click', () => {
+    btnBad.setAttribute('aria-pressed','true'); btnGood.setAttribute('aria-pressed','false'); showClip('bad');
+  });
+
+  /* ---------------- boot ---------------- */
+  renderSsimBench();
+  renderFlowBench();
+  drawArcs('consec');
+  showClip('good');
+})();
+</script>

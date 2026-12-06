@@ -1,0 +1,4 @@
+motion_category,ssim_consecutive_mean,ssim_anchor_mean,lpips_consecutive_mean,lpips_anchor_mean,clip_prompt_similarity_mean,clip_frame_to_frame_similarity_mean,clip_anchor_similarity_mean,flow_error_proxy_mean,arcface_identity_anchor_mean
+dynamic_action,0.8648,0.738,0.119,0.2153,0.3186,0.9911,0.972,7.7706,0.3707
+smooth_camera,0.763,0.5524,0.1646,0.3206,0.3152,0.9895,0.9692,12.1513,0.5545
+static,0.9228,0.8177,0.099,0.1675,0.3109,0.9931,0.9805,5.4424,0.7454

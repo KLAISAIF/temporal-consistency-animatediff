@@ -1,0 +1,11 @@
+prompt_id,subject_category,motion_category,complexity,clip_anchor_similarity_mean,prompt
+animal_dynamic_simple_001,animal,dynamic_action,simple,0.919594653447469,A golden retriever running across a grassy field
+pilot_animal_001,animal,dynamic_action,simple,0.9354203065236408,A golden retriever running across a grassy field
+animal_smooth_simple_001,animal,smooth_camera,simple,0.939311917622884,A dog walking slowly along a beach
+animal_smooth_detailed_002,animal,smooth_camera,detailed,0.9460074226061504,"A fox walking through snow while the camera slowly tracks forward, winter forest background"
+human_smooth_simple_002,human,smooth_camera,simple,0.9489694595336914,A man walking slowly toward the camera
+human_static_simple_002,human,static,simple,0.9490301052729287,"A woman standing in a room, looking at the camera"
+animal_dynamic_simple_002,animal,dynamic_action,simple,0.9501752058664956,A bird taking off from a tree branch
+human_smooth_detailed_002,human,smooth_camera,detailed,0.9617362538973492,"A musician holding a violin on stage while the camera slowly zooms in, warm concert lighting"
+animal_smooth_detailed_001,animal,smooth_camera,detailed,0.9623014052708944,A golden retriever walking through a park while the camera slowly follows from the side
+scene_smooth_detailed_002,object_scene,smooth_camera,detailed,0.9676634351412456,"A slow aerial view over a coastal town, ocean waves and small houses visible"

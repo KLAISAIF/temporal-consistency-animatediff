@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover_midframe/pilot_scene_001__lambda050.mp4",
+  "prompt_id": "pilot_scene_001",
+  "prompt": "A candle flame in a dark room, gentle flicker",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9823823568104749,
+    "std": 0.0021667496911915375,
+    "min": 0.9791743462915287,
+    "max": 0.9864080570798404
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.9805253470446809,
+    "std": 0.0020360018651037564,
+    "min": 0.9777452876471294,
+    "max": 0.9847296909613302
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 1.6446069558461507,
+    "std": 0.3391601153481156,
+    "min": 1.1038169860839844,
+    "max": 2.098285675048828
+  },
+  "lpips_consecutive": {
+    "mean": 0.13019207914670308,
+    "std": 0.012379590605455659,
+    "min": 0.10752150416374207,
+    "max": 0.1471419483423233
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.1412036746740341,
+    "std": 0.0170929119521498,
+    "min": 0.11031441390514374,
+    "max": 0.15992233157157898
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.3022490832954645,
+    "std": 0.0009633051112259364,
+    "min": 0.3006877601146698,
+    "max": 0.3045843541622162
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.997099510828654,
+    "std": 0.0018669841921646272,
+    "min": 0.9928045272827148,
+    "max": 0.9994037747383118
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9870805501937866,
+    "std": 0.003893070500318619,
+    "min": 0.9782240390777588,
+    "max": 0.9928045272827148
+  }
+}

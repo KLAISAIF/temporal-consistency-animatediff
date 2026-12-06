@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_baseline/scene_smooth_detailed_002.mp4",
+  "prompt_id": "scene_smooth_detailed_002",
+  "prompt": "A slow aerial view over a coastal town, ocean waves and small houses visible",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.5787701513819135,
+    "std": 0.0175453135165239,
+    "min": 0.5371167907978774,
+    "max": 0.6022224773413415
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.3030545652546988,
+    "std": 0.09697958268977819,
+    "min": 0.23678130522608498,
+    "max": 0.5952761988152687
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 20.95011660257975,
+    "std": 0.9984662115879137,
+    "min": 19.341154098510742,
+    "max": 22.442853927612305
+  },
+  "lpips_consecutive": {
+    "mean": 0.2485620419184367,
+    "std": 0.011721955307797923,
+    "min": 0.23345410823822021,
+    "max": 0.274103581905365
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.4677045027414958,
+    "std": 0.08612874610309659,
+    "min": 0.23662221431732178,
+    "max": 0.5335965752601624
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.33850308507680893,
+    "std": 0.006431551028250098,
+    "min": 0.32624077796936035,
+    "max": 0.3468324840068817
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9888471444447835,
+    "std": 0.0033089526606362393,
+    "min": 0.9806451201438904,
+    "max": 0.9935500025749207
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9676634351412455,
+    "std": 0.009672082730000049,
+    "min": 0.958074152469635,
+    "max": 0.9865543842315674
+  }
+}

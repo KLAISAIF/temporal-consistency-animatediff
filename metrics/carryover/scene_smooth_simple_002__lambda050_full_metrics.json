@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/scene_smooth_simple_002__lambda050.mp4",
+  "prompt_id": "scene_smooth_simple_002",
+  "prompt": "A slow camera pan across a mountain landscape",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9034968950672977,
+    "std": 0.026604307049311292,
+    "min": 0.8633586983837461,
+    "max": 0.937163850531701
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.52744096366196,
+    "std": 0.16359542280001776,
+    "min": 0.4016477614048217,
+    "max": 0.9359315301337312
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 7.9419234911600745,
+    "std": 1.631544398890531,
+    "min": 5.715158939361572,
+    "max": 10.617390632629395
+  },
+  "lpips_consecutive": {
+    "mean": 0.08904658953348796,
+    "std": 0.0140718702562627,
+    "min": 0.07015078514814377,
+    "max": 0.11406176537275314
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.28599811941385267,
+    "std": 0.09625894367780921,
+    "min": 0.07731679826974869,
+    "max": 0.38534507155418396
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.271296177059412,
+    "std": 0.0046610786137080825,
+    "min": 0.26342880725860596,
+    "max": 0.2786453068256378
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9971274773279826,
+    "std": 0.0013438479429083545,
+    "min": 0.9932769536972046,
+    "max": 0.9988453984260559
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9827616532643636,
+    "std": 0.006494356950745022,
+    "min": 0.9710370898246765,
+    "max": 0.9932769536972046
+  }
+}

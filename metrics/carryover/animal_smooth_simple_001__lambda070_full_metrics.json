@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/animal_smooth_simple_001__lambda070.mp4",
+  "prompt_id": "animal_smooth_simple_001",
+  "prompt": "A dog walking slowly along a beach",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.7566890789903364,
+    "std": 0.015581658698215099,
+    "min": 0.716570020206897,
+    "max": 0.7811750604474277
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.4974351624552676,
+    "std": 0.09471503573102742,
+    "min": 0.4350518321291381,
+    "max": 0.7563126817760862
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 10.211683146158855,
+    "std": 0.9914558010688971,
+    "min": 8.856372833251953,
+    "max": 12.138802528381348
+  },
+  "lpips_consecutive": {
+    "mean": 0.2244621455669403,
+    "std": 0.015817946576902622,
+    "min": 0.20192524790763855,
+    "max": 0.25815215706825256
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.4603041152159373,
+    "std": 0.09322290404540227,
+    "min": 0.23263481259346008,
+    "max": 0.5451540350914001
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.31726355478167534,
+    "std": 0.00420528186939984,
+    "min": 0.3100276291370392,
+    "max": 0.32796573638916016
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9853213469187418,
+    "std": 0.008377957795564162,
+    "min": 0.9642654061317444,
+    "max": 0.9945394992828369
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9706172545750936,
+    "std": 0.009330371522092434,
+    "min": 0.9579120874404907,
+    "max": 0.987768292427063
+  }
+}

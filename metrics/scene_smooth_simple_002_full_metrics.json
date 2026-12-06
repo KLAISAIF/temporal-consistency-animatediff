@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_baseline/scene_smooth_simple_002.mp4",
+  "prompt_id": "scene_smooth_simple_002",
+  "prompt": "A slow camera pan across a mountain landscape",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.348137071732544,
+    "std": 0.029186144341454834,
+    "min": 0.29295959038821134,
+    "max": 0.39889162655953436
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.1814964585314468,
+    "std": 0.05024797442141295,
+    "min": 0.1529196083826625,
+    "max": 0.3500772795701144
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 28.800075658162434,
+    "std": 1.1351501055017363,
+    "min": 27.241989135742188,
+    "max": 30.831214904785156
+  },
+  "lpips_consecutive": {
+    "mean": 0.2893651485443115,
+    "std": 0.012406775978780876,
+    "min": 0.2688106596469879,
+    "max": 0.31214654445648193
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.469709308942159,
+    "std": 0.06670997847225246,
+    "min": 0.29876822233200073,
+    "max": 0.5308112502098083
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.2760445959866047,
+    "std": 0.004582771701395647,
+    "min": 0.2677866518497467,
+    "max": 0.2826719582080841
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9875502308209737,
+    "std": 0.003683474964016388,
+    "min": 0.9785468578338623,
+    "max": 0.9917927384376526
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.98078320423762,
+    "std": 0.0039845184905453555,
+    "min": 0.975434422492981,
+    "max": 0.9877245426177979
+  }
+}

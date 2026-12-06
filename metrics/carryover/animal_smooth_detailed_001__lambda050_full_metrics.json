@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/animal_smooth_detailed_001__lambda050.mp4",
+  "prompt_id": "animal_smooth_detailed_001",
+  "prompt": "A golden retriever walking through a park while the camera slowly follows from the side",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9140943637962136,
+    "std": 0.009716637389801691,
+    "min": 0.8975255801209118,
+    "max": 0.9326556654614985
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.7021520123611735,
+    "std": 0.10143522323682619,
+    "min": 0.5877158048706553,
+    "max": 0.9164506652763191
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 5.129970518747966,
+    "std": 0.47586955815467313,
+    "min": 4.418550968170166,
+    "max": 5.816385746002197
+  },
+  "lpips_consecutive": {
+    "mean": 0.07408709153532982,
+    "std": 0.007602220416660613,
+    "min": 0.05881156399846077,
+    "max": 0.08580037951469421
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.21945062577724456,
+    "std": 0.07191944425795145,
+    "min": 0.07983816415071487,
+    "max": 0.30390700697898865
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.3417861592024565,
+    "std": 0.018066577386191964,
+    "min": 0.30108967423439026,
+    "max": 0.37221187353134155
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9820969899495443,
+    "std": 0.014034679857149422,
+    "min": 0.9355186223983765,
+    "max": 0.9936119318008423
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9175115585327148,
+    "std": 0.01487596045245598,
+    "min": 0.8937490582466125,
+    "max": 0.9471980929374695
+  }
+}

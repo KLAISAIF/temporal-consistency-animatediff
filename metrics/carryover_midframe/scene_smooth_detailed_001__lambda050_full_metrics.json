@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover_midframe/scene_smooth_detailed_001__lambda050.mp4",
+  "prompt_id": "scene_smooth_detailed_001",
+  "prompt": "A camera slowly tracks through a library aisle, shelves filled with books, warm lighting",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.7688552232730118,
+    "std": 0.020546838296130028,
+    "min": 0.725947772614473,
+    "max": 0.8046371686156611
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.44831310236804417,
+    "std": 0.1495138454860018,
+    "min": 0.2976384701912472,
+    "max": 0.8035415667474731
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 12.06649481455485,
+    "std": 0.8054507821047394,
+    "min": 10.505897521972656,
+    "max": 13.742770195007324
+  },
+  "lpips_consecutive": {
+    "mean": 0.10326271057128907,
+    "std": 0.010020219636274887,
+    "min": 0.08468922227621078,
+    "max": 0.12266738712787628
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.33486318091551465,
+    "std": 0.12089784506387642,
+    "min": 0.08807426691055298,
+    "max": 0.46709996461868286
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.33015962690114975,
+    "std": 0.00384683595862634,
+    "min": 0.3247954845428467,
+    "max": 0.3379589021205902
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9954426606496175,
+    "std": 0.00209550770499791,
+    "min": 0.9912189245223999,
+    "max": 0.9981128573417664
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9781580845514933,
+    "std": 0.02095371123022621,
+    "min": 0.9344829320907593,
+    "max": 0.9970290660858154
+  }
+}

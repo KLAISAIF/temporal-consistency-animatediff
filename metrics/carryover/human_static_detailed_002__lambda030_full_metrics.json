@@ -1,0 +1,67 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_carryover/human_static_detailed_002__lambda030.mp4",
+  "prompt_id": "human_static_detailed_002",
+  "prompt": "An elderly man with glasses reading a book at a wooden table, warm indoor lighting",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.9594133247501221,
+    "std": 0.006528221348537488,
+    "min": 0.9455926602830469,
+    "max": 0.9704782657189593
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.8981077830551191,
+    "std": 0.018175048501845516,
+    "min": 0.871008486711959,
+    "max": 0.9455926602830469
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 2.7871792475382486,
+    "std": 0.3814901010884156,
+    "min": 2.1314899921417236,
+    "max": 3.4015872478485107
+  },
+  "lpips_consecutive": {
+    "mean": 0.05094042519728343,
+    "std": 0.005981087025027487,
+    "min": 0.040421511977910995,
+    "max": 0.06024289131164551
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.09135148425896962,
+    "std": 0.011160244224277097,
+    "min": 0.06024289131164551,
+    "max": 0.10324670374393463
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.3193404842168093,
+    "std": 0.006939957018608928,
+    "min": 0.31355419754981995,
+    "max": 0.3431174159049988
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9969039479891459,
+    "std": 0.0029577016082170267,
+    "min": 0.9866479635238647,
+    "max": 0.9986639022827148
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9816884477933248,
+    "std": 0.004544163793578762,
+    "min": 0.9720327854156494,
+    "max": 0.9883529543876648
+  },
+  "arcface_identity_anchor_to_first": {
+    "mean": 0.9156168301900228,
+    "std": 0.01866606309800474,
+    "min": 0.8823007345199585,
+    "max": 0.9409668445587158
+  },
+  "arcface_detected_frames": 16
+}

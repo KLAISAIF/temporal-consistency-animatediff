@@ -1,0 +1,10 @@
+metric,direction,baseline_mean,carryover_mean,delta,pct_change,improved_direction,paired_t_pvalue,wilcoxon_pvalue,holm_significant_t_test,holm_significant_wilcoxon,num_pairs,is_primary_endpoint
+ssim_consecutive,higher_is_better,0.8502,0.92671,0.07651,9.0,True,5.51e-05,8.64e-09,True,True,39,False
+ssim_anchor_to_first,higher_is_better,0.7027,0.82221,0.11951,17.01,True,5.03e-06,1.57e-08,True,True,39,False
+lpips_consecutive,lower_is_better,0.12756,0.08304,-0.04452,-34.9,True,4.81e-08,1.81e-08,True,True,39,False
+lpips_anchor_to_first,lower_is_better,0.23449,0.16938,-0.06511,-27.77,True,1.23e-05,4.06e-07,True,True,39,True
+clip_prompt_similarity,higher_is_better,0.3149,0.31063,-0.00427,-1.36,False,0.0855,0.0727,False,False,39,False
+clip_frame_to_frame_similarity,higher_is_better,0.99122,0.99393,0.00271,0.27,True,0.000129,3.01e-05,True,True,39,False
+clip_anchor_to_first_similarity,higher_is_better,0.9739,0.97979,0.00589,0.6,True,0.071,0.00783,False,True,39,False
+optical_flow_warping_error_proxy,lower_is_better,8.45477,4.69725,-3.75751,-44.44,True,3.39e-06,6.33e-09,True,True,39,False
+arcface_identity_anchor_to_first,higher_is_better,0.55734,0.65341,0.09607,17.24,True,0.0086,0.0137,True,True,10,True

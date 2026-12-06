@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_baseline/animal_static_simple_002.mp4",
+  "prompt_id": "animal_static_simple_002",
+  "prompt": "A horse standing in a field",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.7504499631653971,
+    "std": 0.03256206900161706,
+    "min": 0.695252073782898,
+    "max": 0.799862395070163
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.47727491328076377,
+    "std": 0.1304915244797363,
+    "min": 0.3558189259790963,
+    "max": 0.7882719776236197
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 10.881689961751302,
+    "std": 1.9210434447231466,
+    "min": 8.369056701660156,
+    "max": 13.905854225158691
+  },
+  "lpips_consecutive": {
+    "mean": 0.1340408538778623,
+    "std": 0.01944895157034726,
+    "min": 0.10906647890806198,
+    "max": 0.1616160273551941
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.2962639848391215,
+    "std": 0.09692644595653262,
+    "min": 0.11190058290958405,
+    "max": 0.4035741686820984
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.3036602530628443,
+    "std": 0.003637020404316898,
+    "min": 0.2974579930305481,
+    "max": 0.309120774269104
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9906482497851054,
+    "std": 0.004929572977415029,
+    "min": 0.9803603887557983,
+    "max": 0.9964345693588257
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.9728975653648376,
+    "std": 0.009590329857717614,
+    "min": 0.954595685005188,
+    "max": 0.9860324859619141
+  }
+}

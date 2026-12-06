@@ -1,0 +1,60 @@
+{
+  "video": "/workspace/research_activity_temporal_consistency/videos_baseline/scene_smooth_detailed_001.mp4",
+  "prompt_id": "scene_smooth_detailed_001",
+  "prompt": "A camera slowly tracks through a library aisle, shelves filled with books, warm lighting",
+  "num_frames": 16,
+  "metric_notes": {
+    "optical_flow_warping_error_proxy": "Uses OpenCV Farneback flow as a lightweight proxy. Replace with RAFT for final thesis results.",
+    "clip_frame_to_frame_similarity": "Measures semantic consistency between neighboring frames; higher is more consistent.",
+    "lpips_anchor_to_first": "Measures long-term perceptual drift from frame 0; lower is more consistent.",
+    "arcface_identity": "Applied only to human-subject prompts when faces are detected."
+  },
+  "ssim_consecutive": {
+    "mean": 0.751931460413912,
+    "std": 0.026797397798732067,
+    "min": 0.7098910511738038,
+    "max": 0.7987745114826507
+  },
+  "ssim_anchor_to_first": {
+    "mean": 0.38641860588863153,
+    "std": 0.14676964688864427,
+    "min": 0.2701104769929736,
+    "max": 0.754094515181039
+  },
+  "optical_flow_warping_error_proxy": {
+    "mean": 17.49644527435303,
+    "std": 1.79072452937971,
+    "min": 14.51634693145752,
+    "max": 20.347585678100586
+  },
+  "lpips_consecutive": {
+    "mean": 0.1332838753859202,
+    "std": 0.0129255635721005,
+    "min": 0.10918635129928589,
+    "max": 0.15405642986297607
+  },
+  "lpips_anchor_to_first": {
+    "mean": 0.388059014081955,
+    "std": 0.11813652699482322,
+    "min": 0.13038596510887146,
+    "max": 0.5039116740226746
+  },
+  "clip_prompt_similarity": {
+    "mean": 0.32122827880084515,
+    "std": 0.0032298655583227072,
+    "min": 0.31647732853889465,
+    "max": 0.3268163800239563
+  },
+  "clip_frame_to_frame_similarity": {
+    "mean": 0.9956387082735697,
+    "std": 0.0020892752326030425,
+    "min": 0.9911584854125977,
+    "max": 0.9975888729095459
+  },
+  "clip_anchor_to_first_similarity": {
+    "mean": 0.986150328318278,
+    "std": 0.004461638667877325,
+    "min": 0.980387806892395,
+    "max": 0.9932993650436401
+  }
+}

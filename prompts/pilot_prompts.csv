@@ -1,0 +1,5 @@
+prompt_id,subject_category,motion_category,complexity,prompt,seed
+pilot_human_001,human,smooth_camera,simple,"A woman speaking in close-up, natural lighting, slow zoom out",42
+pilot_animal_001,animal,dynamic_action,simple,"A golden retriever running across a grassy field",42
+pilot_scene_001,object_scene,static,simple,"A candle flame in a dark room, gentle flicker",42
+
