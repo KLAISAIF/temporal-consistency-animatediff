@@ -26,7 +26,7 @@
 
 Open-source text-to-video diffusion models such as AnimateDiff have made high-quality video synthesis available to the broader research community, but they suffer from temporal inconsistency that limits their usability for any application requiring recognisable subjects across frames. The community still lacks a systematic, mechanistically-grounded picture of what fails, how often, and why — most prior evaluations report a single aggregate score or rely on qualitative inspection of a handful of clips.
 
-This Semester 1 report addresses that gap by building, validating, and applying a diagnostic framework for temporal consistency in AnimateDiff. The framework has three components, all delivered: (i) a balanced 39-prompt evaluation battery designed as a 3×3×2 factorial over subject type (human / animal / scene), motion type (static / smooth camera / dynamic action), and prompt complexity (simple / detailed); (ii) a 9-metric evaluation pipeline that combines pixel-structural similarity (SSIM, consecutive and anchor-to-first), perceptual similarity (LPIPS, consecutive and anchor-to-first), semantic similarity (CLIP-prompt, CLIP frame-to-frame, CLIP anchor-to-first), motion smoothness (optical-flow warping error), and identity preservation (ArcFace, on human prompts); and (iii) a 6-category failure taxonomy with 4 recurring sub-patterns, supported by 24 structured manual annotations across 13 representative videos.
+This Semester 1 report addresses that gap by building, validating, and applying a diagnostic framework for temporal consistency in AnimateDiff. The framework has three components, all delivered: (i) a balanced 39-prompt evaluation battery designed as a 3×3×2 factorial over subject type (human / animal / scene), motion type (static / smooth camera / dynamic action), and prompt complexity (simple / detailed); (ii) a 9-metric evaluation pipeline that combines pixel-structural similarity (SSIM, consecutive and anchor-to-first), perceptual similarity (LPIPS, consecutive and anchor-to-first), semantic similarity (CLIP-prompt, CLIP frame-to-frame, CLIP anchor-to-first), motion smoothness (optical-flow warping error), and identity preservation (ArcFace, on human prompts); and (iii) a 6-category failure taxonomy with 4 recurring sub-patterns, supported by 23 structured manual annotations across 13 representative videos.
 
 Two of the headline findings change how the metric suite is interpreted. First, the apparent worst-case video by pixel and flow metrics — a smooth mountain camera pan — turns out to look entirely acceptable to a human viewer; CLIP anchor-to-first stays at 0.981 throughout, confirming the disagreement is a metric artefact and not a video failure. Second, the videos that pixel metrics rate as stable include some of the most visually broken outputs, such as a basketball player with a third hand and a duplicate basketball; the ArcFace metric and its detection-failure rate catch what the pixel metrics miss. Three additional findings emerged from the manual annotations and are documented as project contributions: a recurring leg→tail confusion across two unrelated animal prompts, a material-drift sub-pattern observed on a fluid-pouring prompt, and a class of anatomical micro-failures (missing fingers, morphing instrument keys) that all nine metrics fail to detect.
 
@@ -470,21 +470,24 @@ The structured annotation file is `annotations/failure_annotations.csv`. Each ro
 
 Annotation was done with the GIF open in the default Windows Photos viewer, watched at native speed (8 fps loop, so each cycle is 2 seconds). Each video was watched at least three times before a row was written, and severity was calibrated against two anchor cases (the woman-in-blue-jacket clip as the "no failure" anchor; the basketball clip as the "severe" anchor).
 
-A single annotator produced all 24 rows, which is a methodological weakness inherited from the single-author project structure. The weakness is mitigated three ways: (i) each annotation row contains a free-text description that can be cross-checked; (ii) the per-video metric scores provide an independent quantitative anchor; (iii) the most-annotated videos overlap with the most-confident metric flags (i.e. the worst videos by SSIM-anchor are the same videos with the most severe-category annotations), suggesting the annotation is at least internally consistent with the quantitative measurements.
+A single annotator produced all 23 rows, which is a methodological weakness inherited from the single-author project structure. The weakness is mitigated three ways: (i) each annotation row contains a free-text description that can be cross-checked; (ii) the per-video metric scores provide an independent quantitative anchor; (iii) the most-annotated videos overlap with the most-confident metric flags (i.e. the worst videos by SSIM-anchor are the same videos with the most severe-category annotations), suggesting the annotation is at least internally consistent with the quantitative measurements.
 
-## 6.5 The 24 Annotation Rows
+## 6.5 The 23 Annotation Rows
 
-The annotation file contains 24 rows across 13 videos, covering all six failure categories plus the two "good anchor" cases (woman in blue jacket; candle scene). Distribution by category:
+The annotation file contains 23 rows across 13 videos, covering all six failure categories plus the two "good anchor" cases (woman in blue jacket; candle scene). Distribution by category:
 
 | Category | Rows | Videos |
 |---|---:|---|
-| Structural Deformation | 8 | basketball, skateboarder, woman speaking, bird, horse, golden retriever, dancer, elderly man |
-| Object / Identity Drift | 5 | bird (leg→tail), horse (leg→tail), coffee (material), dancer (face), [recurring] |
+| Structural Deformation | 9 | basketball, skateboarder, woman speaking, bird, horse, golden retriever, dancer, elderly man, violinist |
+| Object / Identity Drift | 4 | bird (leg→tail), horse (leg→tail), coffee (material), dancer (face) |
 | Extra Limb / Object Hallucination | 2 | basketball, skateboarder |
 | Prompt Under-Motion | 2 | woman speaking, horse galloping |
 | Texture Flicker / Local Artefact | 2 | woman speaking (teeth), elderly man (book page) |
-| Metric–Human Disagreement | 1 | mountain pan |
+| Metric–Human Disagreement | 2 | mountain pan, violinist (zoom inflation) |
 | Metric–Human Agreement (good anchor) | 2 | woman in blue jacket, candle |
+
+Each row in the table is one row per video: no category records two observations of the same
+type on the same clip.
 
 The "Metric–Human Agreement" rows are recorded because they anchor the severity scale: knowing what an unambiguously-good output looks like makes the "severe" ratings on broken outputs more defensible.
 
@@ -531,15 +534,15 @@ The worst case by LPIPS-anchor is a near-tie between the mountain pan and `scene
 
 ## 7.3 Failure Category Frequencies
 
-From the 24 annotation rows, the frequency of each top-level category is:
+From the 23 annotation rows, the frequency of each top-level category is:
 
 ```
-Structural Deformation:         8 rows (8 distinct videos)
-Object / Identity Drift:        5 rows (4 distinct videos)
+Structural Deformation:         9 rows (9 distinct videos)
+Object / Identity Drift:        4 rows (4 distinct videos)
 Extra Limb / Hallucination:     2 rows (2 distinct videos)
 Prompt Under-Motion:            2 rows (2 distinct videos)
 Texture Flicker:                2 rows (2 distinct videos)
-Metric-Human Disagreement:      1 row  (1 distinct video)
+Metric-Human Disagreement:      2 rows (2 distinct videos)
 Metric-Human Agreement (good):  2 rows (2 distinct videos)
 ```
 
@@ -623,7 +626,7 @@ This is a Metric–Human Disagreement of Type C, distinct from Types A and B in 
 
 ## 9.1 Summary
 
-This report has built a diagnostic framework for temporal consistency in AnimateDiff and applied it to a balanced 39-prompt battery. The framework comprises a 9-metric automatic evaluation pipeline, a 6-category failure taxonomy with 4 recurring sub-patterns, and a structured set of 24 manual annotations across 13 representative videos. The framework's outputs were used to resolve two classes of metric–human disagreement (global-motion over-penalisation; small-artefact under-penalisation) and to identify three failure types that the metric suite is blind to (leg-tail confusion in animals, material-identity drift in fluids, anatomical micro-failures in small articulated structures).
+This report has built a diagnostic framework for temporal consistency in AnimateDiff and applied it to a balanced 39-prompt battery. The framework comprises a 9-metric automatic evaluation pipeline, a 6-category failure taxonomy with 4 recurring sub-patterns, and a structured set of 23 manual annotations across 13 representative videos. The framework's outputs were used to resolve two classes of metric–human disagreement (global-motion over-penalisation; small-artefact under-penalisation) and to identify three failure types that the metric suite is blind to (leg-tail confusion in animals, material-identity drift in fluids, anatomical micro-failures in small articulated structures).
 
 The diagnostic finding that matters most for Semester 2 is the per-category mapping of failure mode to metric signature. Knowing that Structural Deformation triggers SSIM-anchor and LPIPS-anchor drops, that Extra Limb / Hallucination is caught primarily by ArcFace (when humans are involved) and is largely invisible to pixel metrics, and that Prompt Under-Motion produces pathologically *good* pixel-metric scores, lets us interpret the Semester-2 carry-over comparison far more sharply than a generic "did the metrics improve" check would.
 
@@ -638,7 +641,7 @@ The diagnostic finding that matters most for Semester 2 is the per-category mapp
 | Aggregate metric CSV | `metrics/baseline_summary.csv` | Delivered |
 | Worst-N CSVs and figures | `reports/worst_10_by_*.csv`, `reports/figures/` | Delivered |
 | Failure taxonomy document | `annotations/failure_taxonomy.md` | Delivered |
-| Structured manual annotations | `annotations/failure_annotations.csv` (24 rows) | Delivered |
+| Structured manual annotations | `annotations/failure_annotations.csv` (23 rows) | Delivered |
 | Human-vs-auto comparison | `annotations/human_vs_auto_comparison.csv` | Delivered |
 | Evaluation explainer | `reports/evaluation_explained.md` | Delivered |
 | Professor evidence pack | `reports/professor_evidence_pack.md` | Delivered |

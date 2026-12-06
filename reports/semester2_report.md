@@ -197,7 +197,7 @@ The Semester 2 pipeline is organised in three stages, each building on the deliv
 Semester 1 outputs (already delivered):
     39 baseline videos + per-video 9-metric JSONs
     failure_taxonomy.md (6 categories + 4 sub-patterns)
-    failure_annotations.csv (24 rows)
+    failure_annotations.csv (23 rows)
     baseline_summary.csv (aggregate metrics)
               |
               v

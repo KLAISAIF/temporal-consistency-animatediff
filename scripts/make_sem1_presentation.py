@@ -413,12 +413,12 @@ add_text(s,
 
 # 6 category cards in a 3x2 grid
 categories = [
-    ("Structural Deformation", "Limbs / objects change shape impossibly", "8 obs.", RED),
-    ("Object / Identity Drift", "Subject features shift across frames", "5 obs.", RED),
+    ("Structural Deformation", "Limbs / objects change shape impossibly", "9 obs.", RED),
+    ("Object / Identity Drift", "Subject features shift across frames", "4 obs.", RED),
     ("Extra Limb / Hallucination", "Phantom objects appear (third hand)", "2 obs.", RED),
     ("Prompt Under-Motion", "Static output despite motion prompt", "2 obs.", AMBER),
     ("Texture Flicker / Artefact", "Local pattern flicker (water circles)", "2 obs.", AMBER),
-    ("Metric – Human Disagreement", "Pixel score wrong; CLIP agrees with human", "1 obs.", MIDBLUE),
+    ("Metric – Human Disagreement", "Pixel score wrong; CLIP agrees with human", "2 obs.", MIDBLUE),
 ]
 
 card_w = Inches(4.0)
@@ -699,10 +699,10 @@ deliverables = [
     "9-metric evaluation pipeline (Python, ~700 LOC, version-pinned)",
     "Per-video metric JSONs (39 files) + aggregate CSV",
     "6-category taxonomy + 4 sub-patterns documentation",
-    "24 structured manual annotation rows across 13 videos",
+    "23 structured manual annotation rows across 13 videos",
     "Worst-N rankings + analysis figures",
     "Resolved metric–human disagreement framework",
-    "Semester-1 report (~10,400 words, 40 pages)",
+    "Semester-1 report (~10,100 words, 29 pages)",
     "HTML demo + supporting documents",
 ]
 
